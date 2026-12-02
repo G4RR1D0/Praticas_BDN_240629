@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bitácora personal de Yaneth Garrido Hernandez en NEXT UTXJ 2026.">
+  <title>Mi ruta NEXT 2026 · Yaneth Garrido Hernandez</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0910;
+      --surface: #15121b;
+      --surface-raised: #1c1725;
+      --border: #382b49;
+      --text: #f4effa;
+      --muted: #b8adbf;
+      --purple: #c084fc;
+      --purple-bright: #a855f7;
+      --purple-soft: #2b1d38;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 86% 0, #24152f 0, var(--bg) 42rem);
+      color: var(--text);
+      font: 15px/1.6 Inter, "Segoe UI", Arial, sans-serif;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--purple); }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
+    .topbar { border-bottom: 1px solid var(--border); background: #100d16; }
+    .topbar-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 850; letter-spacing: -.03em; }
+    .brand-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 14px; background: linear-gradient(140deg, #7e22ce, #c084fc); color: #fff; font-size: 22px; }
+    .brand small { display: block; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+    .pill { border: 1px solid #68418a; border-radius: 999px; background: #241a30; color: #e9d5ff; padding: 6px 11px; font-size: 10px; font-weight: 850; letter-spacing: .06em; }
+    .hero { border-bottom: 1px solid var(--border); background: linear-gradient(115deg, #100d16, #24152f 58%, #46205d); }
+    .hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-block: 48px; }
+    .eyebrow { color: #e9d5ff; font-size: 11px; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 12px 0; font-size: clamp(36px, 6vw, 58px); line-height: 1.05; letter-spacing: -.055em; }
+    h1 span { color: #d8b4fe; }
+    .hero p { max-width: 700px; margin: 0; color: #e3d8eb; }
+    .hero-photo { width: 112px; height: 112px; flex: none; border: 3px solid #9b5bca; border-radius: 50%; object-fit: cover; box-shadow: 0 0 30px #a855f744; }
+    .intro { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 16px; margin-top: 20px; }
+    .panel { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 22px; box-shadow: 0 16px 40px #0005; }
+    .kicker { margin-bottom: 7px; color: var(--purple); font-size: 10px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    .panel h2 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.035em; }
+    .panel p { margin: 0; color: var(--muted); font-size: 12px; }
+    .profile-line { display: flex; align-items: center; gap: 13px; margin-top: 16px; }
+    .profile-line img { width: 58px; height: 58px; border-radius: 17px; object-fit: cover; border: 1px solid #76518f; }
+    .profile-line strong { display: block; font-size: 14px; }
+    .profile-line small { display: block; margin-top: 3px; color: var(--muted); }
+    .commitment { margin-top: 20px; }
+    .commitment-text { margin-top: 12px !important; color: #eadcf5 !important; font-size: 14px !important; line-height: 1.65; }
+    .deadline { display: inline-block; margin-top: 12px; border-radius: 999px; background: var(--purple-soft); color: #e9d5ff; padding: 5px 10px; font-size: 11px; font-weight: 750; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 34px 0 16px; }
+    .section-heading h2 { margin: 0; font-size: 27px; letter-spacing: -.04em; }
+    .section-heading p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter { border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); padding: 8px 13px; font-size: 11px; font-weight: 750; }
+    .filter:hover, .filter.active { border-color: #9b5bca; background: var(--purple-soft); color: #f3e8ff; }
+    .day-heading { display: flex; align-items: center; gap: 12px; margin: 28px 0 13px; color: #e9d5ff; font-size: 17px; }
+    .day-heading::before { width: 11px; height: 11px; border: 2px solid var(--purple); border-radius: 50%; background: var(--bg); content: ""; box-shadow: 0 0 0 4px #a855f722; }
+    .day-heading small { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .event { position: relative; margin: 0 0 14px 23px; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: 0 8px 23px #0004; }
+    .event::before { position: absolute; top: 25px; left: -29px; width: 10px; height: 10px; border: 3px solid #d8b4fe; border-radius: 50%; background: var(--bg); content: ""; }
+    .event::after { position: absolute; top: 30px; left: -19px; width: 18px; height: 1px; background: #704a8b; content: ""; }
+    .event-head { display: flex; justify-content: space-between; gap: 18px; padding: 19px 21px 14px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 7px; }
+    .meta span { border-radius: 6px; background: #2b1d38; color: #e9d5ff; padding: 4px 8px; font-size: 10px; font-weight: 750; }
+    .meta .time { background: #25202b; color: #d0c5d8; }
+    .event h3 { margin: 10px 0 5px; font-size: 17px; line-height: 1.4; letter-spacing: -.025em; }
+    .speaker { margin: 0; color: var(--muted); font-size: 11px; }
+    .speaker strong { color: #e5d9ee; }
+    .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; padding: 0 21px 17px; }
+    .photos img { display: block; width: 100%; max-height: 330px; border: 1px solid #40334b; border-radius: 11px; background: #0b0910; object-fit: cover; }
+    .reflections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; padding: 0 21px 19px; }
+    .reflection { min-width: 0; border: 1px solid #392b49; border-radius: 10px; background: #1b1622; padding: 12px; }
+    .reflection h4 { margin: 0 0 6px; color: #d8b4fe; font-size: 9px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+    .reflection p { margin: 0; color: #e0d7e8; font-size: 11px; line-height: 1.6; }
+    footer { margin-top: 36px; border-top: 1px solid var(--border); padding: 22px 0 28px; color: var(--muted); text-align: center; font-size: 11px; }
+    @media (max-width: 740px) {
+      .hero-inner { padding-block: 34px; }
+      .hero-photo { width: 78px; height: 78px; }
+      .intro { grid-template-columns: 1fr; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .reflections { grid-template-columns: 1fr; }
+      .event-head { padding: 16px 15px 12px; }
+      .photos { padding-inline: 15px; }
+      .reflections { padding-inline: 15px; }
+      .event h3 { font-size: 15px; }
+    }
+    @media (max-width: 450px) {
+      .wrap { width: min(100% - 24px, 1120px); }
+      .hero-inner { align-items: flex-start; }
+      .hero-photo { width: 62px; height: 62px; }
+      .filters { gap: 6px; }
+      .filter { padding: 7px 10px; }
+    }
+    @media print {
+      :root { color-scheme: light; }
+      body, .hero { background: #fff; color: #17121c; }
+      .topbar, .panel, .event, .reflection { background: #fff; color: #17121c; box-shadow: none; }
+      .hero p, .panel p, .speaker, .reflection p { color: #444; }
+      .filters { display: none; }
+      .event, .panel { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">N</span><span>Mi ruta NEXT<small>BITÁCORA DE APRENDIZAJE · 2026</small></span></div>
+      <span class="pill">2.º CONGRESO NEXT UTXJ</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">23–27 noviembre 2026 · Xicotepec, Puebla</div>
+          <h1>Mi ruta de <span>aprendizaje.</span></h1>
+          <p>Conferencias y taller que formaron parte de mi experiencia en el Congreso Internacional NEXT UTXJ 2026.</p>
+        </div>
+        <img class="hero-photo" src="perfil.jpg" alt="Foto de perfil de Yaneth Garrido Hernandez">
+      </div>
+    </section>
+
+    <section class="intro" aria-label="Mi información y compromiso">
+      <article class="panel">
+        <div class="kicker">01 / Identidad</div>
+        <h2>Mi experiencia en NEXT</h2>
+        <p>Durante NEXT 2026 participé en conferencias y un taller sobre inteligencia artificial, análisis de datos, seguridad informática y tecnología. Esta bitácora reúne mis aprendizajes, las ideas que me interesaron y las metas que quiero llevar a la práctica.</p>
+        <div class="profile-line">
+          <img src="perfil.jpg" alt="Foto de perfil">
+          <div><strong>Yaneth Garrido Hernandez</strong><small>Grupo 7B · Matrícula: 240629</small></div>
+        </div>
+      </article>
+      <article class="panel commitment">
+        <div class="kicker">02 / Proyección</div>
+        <h2>Mi compromiso después del congreso</h2>
+        <p class="commitment-text">Me comprometo a aplicar lo aprendido en NEXT 2026 desarrollando un prototipo de software que integre inteligencia artificial o análisis de datos de forma responsable y segura. Lo probaré con al menos tres personas y registraré sus comentarios para mejorarlo.</p>
+        <span class="deadline">Meta: antes de terminar el cuatrimestre</span>
+      </article>
+    </section>
+
+    <section aria-labelledby="timeline-title">
+      <div class="section-heading">
+        <div><h2 id="timeline-title">Mi línea de tiempo</h2><p>21 actividades · reflexiones y evidencias de los cinco días</p></div>
+        <nav class="filters" aria-label="Filtrar por día">
+          <button class="filter active" type="button" data-day="all">Todos</button>
+          <button class="filter" type="button" data-day="23">Lunes</button>
+          <button class="filter" type="button" data-day="24">Martes</button>
+          <button class="filter" type="button" data-day="25">Miércoles</button>
+          <button class="filter" type="button" data-day="26">Jueves</button>
+          <button class="filter" type="button" data-day="27">Viernes</button>
+        </nav>
+      </div>
+      <div id="timeline"></div>
+    </section>
+  </main>
+  <footer><div class="wrap">2.º Congreso Internacional NEXT UTXJ 2026 · Yaneth Garrido Hernandez</div></footer>
+
+  <script>
+    "use strict";
+    const days = {
+      23: "Lunes 23 de noviembre",
+      24: "Martes 24 de noviembre",
+      25: "Miércoles 25 de noviembre",
+      26: "Jueves 26 de noviembre",
+      27: "Viernes 27 de noviembre"
+    };
+    const events = [
+      {day:23,time:"09:00–10:00",kind:"Conferencia",title:"De las Palabras a la Inteligencia Artificial: PLN en Español",speaker:"Dr. Víctor Giovanni Morales Trujillo",photos:["lunes/coferencia1.png"],conclusion:"Aprendí que el procesamiento del lenguaje natural permite que una computadora analice y trabaje con el español.",interest:"Me llamó la atención cómo se prepara el texto para que una IA pueda interpretarlo.",goal:"Probar una herramienta de PLN y revisar sus resultados con ejemplos en español."},
+      {day:23,time:"10:00–11:00",kind:"Conferencia",title:"Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa",speaker:"Dra. Yenny Villuendas-Rey",photos:["lunes/coferencia2.png"],conclusion:"Una solución con IA también debe ser justa, transparente e incluyente.",interest:"Los sesgos pueden afectar a distintos grupos; por eso importan los datos y la forma de evaluar el sistema.",goal:"Antes de usar un modelo, revisar qué datos utiliza y si sus resultados pueden excluir a alguien."},
+      {day:23,time:"11:00–12:00",kind:"Conferencia",title:"No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás",speaker:"Mtra. Erika Vilches González (Microsoft)",photos:["lunes/coferencia3.png"],conclusion:"La IA, los modelos de lenguaje y los agentes están cambiando la manera de trabajar, pero aprender a usarlos sigue siendo importante.",interest:"Me interesó la diferencia entre pedir una respuesta a un modelo y apoyarme en un agente para realizar tareas.",goal:"Practicar con una herramienta de IA y verificar la información que me entregue."},
+      {day:23,time:"13:00–14:00",kind:"Conferencia",title:"Hackeando Mentes: La ingeniería Social y su impacto en México",speaker:"MGTI. Ricardo Luis Ignacio Sánchez",photos:["lunes/coferencia4.png"],conclusion:"La ingeniería social aprovecha la confianza y las emociones de las personas para influir en sus decisiones.",interest:"La urgencia y la suplantación pueden hacer que alguien comparta información sin comprobarla.",goal:"Verificar remitente y contexto antes de abrir enlaces o compartir datos personales."},
+      {day:23,time:"14:00–15:00",kind:"Conferencia",title:"Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable",speaker:"Dr. Héctor Pérez-Urbina",photos:["lunes/coferencia5.png"],conclusion:"La experiencia en tecnología también incluye aprender de los retos reales de emprender y trabajar con IA responsable.",interest:"Me interesó la relación entre innovación, responsabilidad y decisiones profesionales.",goal:"Investigar una trayectoria del área tecnológica y anotar qué habilidades necesito fortalecer."},
+      {day:23,time:"15:00–16:00",kind:"Conferencia",title:"IA en entornos de desarrollo reales",speaker:"Ing. Irving Jahir Ramirez Flores",photos:["lunes/coferencia6.png"],conclusion:"Integrar IA en un entorno real requiere conectarla con las necesidades de una aplicación y probar cómo responde.",interest:"No basta con que una demostración funcione: también hay que considerar errores, datos y experiencia de usuario.",goal:"Crear una pequeña función de IA y documentar sus límites y casos de prueba."},
+      {day:23,time:"16:00–17:00",kind:"Conferencia",title:"Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration",speaker:"Mtro. Alexander Agudelo Cardenas",photos:["lunes/coferencia7.png"],conclusion:"Un robot móvil puede combinar instrucciones de lenguaje natural y demostraciones para aprender una tarea.",interest:"Me llamó la atención la integración de lenguaje, navegación y aprendizaje por demostración.",goal:"Investigar un ejemplo de aprendizaje por demostración en robótica y resumir cómo funciona."},
+      {day:23,time:"17:00–18:00",kind:"Conferencia",title:"Análisis de datos para la toma de decisiones estratégicas",speaker:"Dra. Lesly Katherin Herrera Riveros",photos:["lunes/coferencia8.png"],conclusion:"El análisis de datos ayuda a transformar información en elementos útiles para tomar decisiones.",interest:"Importan tanto la calidad de los datos como la interpretación y comunicación de los resultados.",goal:"Elaborar una gráfica a partir de un conjunto de datos y explicar qué decisión podría apoyar."},
+      {day:24,time:"09:00–10:00",kind:"Conferencia magistral",title:"Que nadie robe tu sonrisa",speaker:"Paco de las Empanadas",photos:["Martes%20/conferencia9.jpg","Martes%20/paco.jpg","Martes%20/paquito.jpg"],conclusion:"La charla de Paco de las Empanadas invitó a reflexionar sobre cuidar la autoestima y no permitir que las dificultades apaguen la motivación.",interest:"Me llamó la atención el mensaje de resiliencia y la historia personal detrás de la conferencia.",goal:"Anotar una meta personal y una acción concreta para avanzar hacia ella."},
+      {day:25,time:"09:00–09:50",kind:"Conferencia",title:"Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales",speaker:"Dr. Juan Carlos González Islas",photos:["Mi%C3%A9rcoles%20/Conferencia10.jpg","Mi%C3%A9rcoles%20/Conferencia10(1).jpg"],conclusion:"La inteligencia artificial puede analizar patrones de movimiento humano en entornos virtuales.",interest:"Me interesó cómo los datos de la marcha pueden apoyar el estudio del movimiento.",goal:"Investigar qué datos se necesitan para analizar la marcha y cómo se pueden proteger."},
+      {day:25,time:"09:50–10:40",kind:"Conferencia",title:"Estado Actual de la Inteligencia Artificial",speaker:"Dr. Felix Agustín Castro Espinoza",photos:["Mi%C3%A9rcoles%20/Conferencia%2011.jpg","Mi%C3%A9rcoles%20/conferencia%2011(1).jpg"],conclusion:"La inteligencia artificial es un campo en evolución con aplicaciones y retos que requieren análisis crítico.",interest:"Me llamó la atención distinguir las capacidades actuales de las expectativas sobre la IA.",goal:"Comparar una aplicación actual de IA con sus limitaciones y citar fuentes confiables."},
+      {day:25,time:"10:40–11:30",kind:"Conferencia",title:"Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial",speaker:"Ing. Sergio Cruz Molina",photos:["Mi%C3%A9rcoles%20/Conferencia%2012.jpg","Mi%C3%A9rcoles%20/Conferencia%2012(1).jpg"],conclusion:"La seguridad informática debe evolucionar junto con las herramientas de inteligencia artificial.",interest:"La protección requiere reconocer riesgos nuevos sin descuidar medidas básicas de seguridad.",goal:"Aplicar una lista de revisión de seguridad a un proyecto antes de compartirlo."},
+      {day:25,time:"12:00–12:50",kind:"Conferencia",title:"Machine Learning: aplicaciones en la salud",speaker:"Dra. Abril Valeria Uriarte Arcia",photos:["Mi%C3%A9rcoles%20/Conferencia%2013.jpg","Mi%C3%A9rcoles%20/Conferencia%2013(1).jpg"],conclusion:"El aprendizaje automático puede apoyar aplicaciones relacionadas con la salud al identificar patrones en los datos.",interest:"Me interesó el potencial de estas herramientas y la importancia de validar sus resultados.",goal:"Investigar un caso de uso de machine learning en salud y señalar sus límites y riesgos."},
+      {day:26,time:"07:00–11:00",kind:"Taller",title:"Conociendo BigQuery y SQL en la nube",speaker:"Ing. Ángel Iván Pérez Morales",photos:["jueves/Taller.jpg","jueves/Taller(1).jpg"],conclusion:"El taller de BigQuery y SQL mostró cómo consultar y trabajar con datos en la nube.",interest:"Me interesó la conexión entre consultas SQL y el análisis de grandes conjuntos de datos.",goal:"Practicar una consulta SQL y explicar qué información recupera."},
+      {day:27,time:"10:30–11:00",kind:"Conferencia magistral",title:"Conferencia magistral (título no especificado en el programa)",speaker:"Atleta Duilio Jared Carrillo González",photos:["Viernes%20/conferencia%2015.jpg"],conclusion:"La charla del atleta Duilio Carrillo compartió una experiencia de esfuerzo, disciplina y superación personal.",interest:"Me llamó la atención el mensaje de seguir avanzando incluso cuando el progreso es difícil.",goal:"Definir un hábito pequeño y constante que me acerque a una meta personal."},
+      {day:27,time:"11:00–11:30",kind:"Conferencia magistral",title:"¿IA-tú sabes?",speaker:"L.S.C.A. Raúl Eduardo Gonzalez Argote",photos:["Viernes%20/conferencia%2016.jpg"],conclusion:"La conferencia exploró la inteligencia artificial y su impacto en distintos ámbitos.",interest:"Me interesó pensar cómo la IA transforma actividades y qué responsabilidades surgen con su uso.",goal:"Identificar una aplicación de IA de mi entorno y evaluar un beneficio y un riesgo."},
+      {day:27,time:"11:30–12:00",kind:"Conferencia magistral",title:"Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA",speaker:"Ing. Fernando Alberto Aguilar Cano",photos:["Viernes%20/conferencia%2017.jpg"],conclusion:"Los copilotos de IA pueden apoyar el aprendizaje y la programación, pero es importante comprender el código que proponen.",interest:"Me llamó la atención el papel de los algoritmos y la educación ante estas herramientas.",goal:"Usar un copiloto en una práctica y comprobar cada sugerencia antes de integrarla."},
+      {day:27,time:"12:45–13:30",kind:"Conferencia magistral",title:"¿De qué escuela vienes?",speaker:"I.T.I.C. Rodolfo J. Cuevas Cabrera",photos:["Viernes%20/coferencia18.jpg"],conclusion:"La conferencia abordó la procedencia y la identidad académica como parte del camino profesional.",interest:"Me interesó conocer cómo las experiencias escolares forman parte de la trayectoria de cada persona.",goal:"Escribir una breve presentación de mi trayectoria y de lo que quiero aprender."},
+      {day:27,time:"13:30–14:15",kind:"Conferencia magistral",title:"Del Código al Dato: Construyendo la Tecnología del Futuro",speaker:"Ing. Uriel Arturo Leal Romero",photos:["Viernes%20/conferencia%2019.jpg"],conclusion:"Los datos y el código se complementan para construir soluciones tecnológicas.",interest:"Me llamó la atención el proceso de convertir datos en información útil y productos tecnológicos.",goal:"Completar un ejercicio pequeño que transforme datos en una visualización clara."},
+      {day:27,time:"14:15–15:00",kind:"Conferencia magistral",title:"Más Allá del Producto: Personas, Procesos e Innovación",speaker:"I.T.I.C. Edith Calva Pacheco",photos:["Viernes%20/conferencia%2020.jpg"],conclusion:"El desarrollo de un producto necesita considerar a las personas y los procesos, no solo la tecnología.",interest:"Me interesó cómo la colaboración y la innovación ayudan a que una solución sea útil.",goal:"Preguntar a una persona usuaria qué problema necesita resolver antes de diseñar una función."},
+      {day:27,time:"15:00–15:45",kind:"Conferencia magistral",title:"Ecosistemas Digitales",speaker:"M.B.A. Perla Salcedo Sánchez",photos:["Viernes%20/conferencia%2021.jpg"],conclusion:"Los ecosistemas digitales conectan plataformas, organizaciones, servicios y personas.",interest:"Me llamó la atención cómo la colaboración entre distintos actores impulsa servicios digitales.",goal:"Dibujar un ecosistema digital sencillo e identificar sus participantes y relaciones."}
+    ];
+
+    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[char]);
+    const timeline = document.querySelector("#timeline");
+    const render = filter => {
+      const visible = filter === "all" ? events : events.filter(event => String(event.day) === filter);
+      const grouped = [...new Set(visible.map(event => event.day))];
+      timeline.innerHTML = grouped.map(day => `
+        <section class="day" aria-label="${days[day]}">
+          <h3 class="day-heading">${days[day]} <small>${visible.filter(event => event.day === day).length} actividades</small></h3>
+          ${visible.filter(event => event.day === day).map(event => `
+            <article class="event">
+              <div class="event-head">
+                <div>
+                  <div class="meta"><span>${event.kind}</span><span class="time">◷ ${event.time} h</span></div>
+                  <h3>${escapeHTML(event.title)}</h3>
+                  <p class="speaker">Ponente: <strong>${escapeHTML(event.speaker)}</strong></p>
+                </div>
+              </div>
+              <div class="photos">${event.photos.map((src,index) => `<img src="${src}" alt="Evidencia ${index + 1}: ${escapeHTML(event.title)}" loading="lazy">`).join("")}</div>
+              <div class="reflections">
+                <section class="reflection"><h4>Mi conclusión</h4><p>${escapeHTML(event.conclusion)}</p></section>
+                <section class="reflection"><h4>Puntos de interés</h4><p>${escapeHTML(event.interest)}</p></section>
+                <section class="reflection"><h4>Mi meta personal</h4><p>${escapeHTML(event.goal)}</p></section>
+              </div>
+            </article>
+          `).join("")}
+        </section>
+      `).join("");
+    };
+    document.querySelector(".filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-day]");
+      if (!button) return;
+      document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === button));
+      render(button.dataset.day);
+    });
+    render("all");
+  </script>
+</body>
+</html>

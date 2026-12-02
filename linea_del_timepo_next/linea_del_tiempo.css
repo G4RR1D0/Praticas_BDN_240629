@@ -187,6 +187,22 @@ header p.subtitle {
   color: #f3e8ff;
 }
 
+.conference-image {
+  margin: 18px 0;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: #07050f;
+}
+
+.conference-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 /* Secciones de reflexión */
 .reflection-grid {
   display: grid;
