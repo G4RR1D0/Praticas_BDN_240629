@@ -8,6 +8,8 @@
 
 [Diagrama entidad-relación](https://g4rr1d0.github.io/Praticas_BDN_240629/archify/modelo_de_tablas2.html?v=2)
 
+[Mi línea del tiempo](https://g4rr1d0.github.io/Praticas_BDN_240629/linea_del_timepo_next/linea_del_tiempo.html)
+
 ---
 
 ### Tabla de Prácticas de la Materia
