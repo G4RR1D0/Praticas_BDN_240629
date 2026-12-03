@@ -389,13 +389,13 @@
         { name: "id_user", type: "INT", key: "FK", refTable: "tb_users", refCol: "id_user" },
         { name: "status", type: "VARCHAR(20)", key: "" }
       ]},
-      { id: "tbd_cart_items", name: "tbd_cart_items", desc: "Artículos dentro del carrito", pos: { x: 440, y: 670 }, cols: [
+      { id: "tbd_carts_items", name: "tbd_carts_items", desc: "Artículos dentro del carrito", pos: { x: 440, y: 670 }, cols: [
         { name: "id_cart_item", type: "INT", key: "PK" },
         { name: "id_cart", type: "INT", key: "FK", refTable: "tb_carts", refCol: "id_cart" },
         { name: "id_product", type: "INT", key: "FK", refTable: "tb_products", refCol: "id_product" },
         { name: "quantity", type: "INT", key: "" }
       ]},
-      { id: "tb_orders", name: "tb_orders", desc: "Órdenes de compra realizadas", pos: { x: 830, y: 670 }, cols: [
+      { id: "tb_buyer_orders", name: "tb_buyer_orders", desc: "Órdenes de compra realizadas", pos: { x: 830, y: 670 }, cols: [
         { name: "id_order", type: "INT", key: "PK" },
         { name: "id_user", type: "INT", key: "FK", refTable: "tb_users", refCol: "id_user" },
         { name: "id_address", type: "INT", key: "FK", refTable: "tb_user_addresses", refCol: "id_address" },
@@ -404,14 +404,14 @@
       ]},
       { id: "tbd_order_items", name: "tbd_order_items", desc: "Productos incluidos en cada orden", pos: { x: 1220, y: 670 }, cols: [
         { name: "id_order_item", type: "INT", key: "PK" },
-        { name: "id_order", type: "INT", key: "FK", refTable: "tb_orders", refCol: "id_order" },
+        { name: "id_order", type: "INT", key: "FK", refTable: "tb_buyer_orders", refCol: "id_order" },
         { name: "id_product", type: "INT", key: "FK", refTable: "tb_products", refCol: "id_product" },
         { name: "quantity", type: "INT", key: "" },
         { name: "unit_price", type: "DECIMAL(10,2)", key: "" }
       ]},
       { id: "tb_shipments", name: "tb_shipments", desc: "Envíos y guías de rastreo", pos: { x: 1610, y: 670 }, cols: [
         { name: "id_shipment", type: "INT", key: "PK" },
-        { name: "id_order", type: "INT", key: "FK", refTable: "tb_orders", refCol: "id_order" },
+        { name: "id_order", type: "INT", key: "FK", refTable: "tb_buyer_orders", refCol: "id_order" },
         { name: "tracking_number", type: "VARCHAR(80)", key: "UQ" },
         { name: "carrier", type: "VARCHAR(50)", key: "" },
         { name: "shipment_status", type: "VARCHAR(30)", key: "" }
@@ -426,12 +426,12 @@
       ]},
       { id: "tb_payments", name: "tb_payments", desc: "Pagos vinculados a órdenes", pos: { x: 440, y: 980 }, cols: [
         { name: "id_payment", type: "INT", key: "PK" },
-        { name: "id_order", type: "INT", key: "FK", refTable: "tb_orders", refCol: "id_order" },
+        { name: "id_order", type: "INT", key: "FK", refTable: "tb_buyer_orders", refCol: "id_order" },
         { name: "id_payment_method", type: "INT", key: "FK", refTable: "tb_payment_methods", refCol: "id_payment_method" },
         { name: "amount", type: "DECIMAL(10,2)", key: "" },
         { name: "payment_status", type: "VARCHAR(30)", key: "" }
       ]},
-      { id: "tb_payment_transaction", name: "tb_payment_transaction", desc: "Bitácora de transacciones bancarias", pos: { x: 830, y: 980 }, cols: [
+      { id: "tb_payment_transactions", name: "tb_payment_transactions", desc: "Bitácora de transacciones bancarias", pos: { x: 830, y: 980 }, cols: [
         { name: "id_transaction", type: "INT", key: "PK" },
         { name: "id_payment", type: "INT", key: "FK", refTable: "tb_payments", refCol: "id_payment" },
         { name: "gateway_reference", type: "VARCHAR(120)", key: "UQ" },
@@ -439,21 +439,21 @@
       ]},
 
       // FILA 5: Cancelaciones, Devoluciones y Reembolsos
-      { id: "tb_order_cancellations", name: "tb_order_cancellations", desc: "Solicitudes de cancelación de orden", pos: { x: 1220, y: 980 }, cols: [
+      { id: "tb_cancellations", name: "tb_cancellations", desc: "Solicitudes de cancelación de orden", pos: { x: 1220, y: 980 }, cols: [
         { name: "id_cancellation", type: "INT", key: "PK" },
-        { name: "id_order", type: "INT", key: "FK", refTable: "tb_orders", refCol: "id_order" },
+        { name: "id_order", type: "INT", key: "FK", refTable: "tb_buyer_orders", refCol: "id_order" },
         { name: "reason", type: "VARCHAR(255)", key: "" },
         { name: "status", type: "VARCHAR(30)", key: "" }
       ]},
       { id: "tbd_cancellation_items", name: "tbd_cancellation_items", desc: "Detalle de ítems cancelados", pos: { x: 1610, y: 980 }, cols: [
         { name: "id_cancellation_item", type: "INT", key: "PK" },
-        { name: "id_cancellation", type: "INT", key: "FK", refTable: "tb_order_cancellations", refCol: "id_cancellation" },
+        { name: "id_cancellation", type: "INT", key: "FK", refTable: "tb_cancellations", refCol: "id_cancellation" },
         { name: "id_order_item", type: "INT", key: "FK", refTable: "tbd_order_items", refCol: "id_order_item" },
         { name: "quantity", type: "INT", key: "" }
       ]},
       { id: "tb_returns", name: "tb_returns", desc: "Devoluciones de mercancía", pos: { x: 2000, y: 670 }, cols: [
         { name: "id_return", type: "INT", key: "PK" },
-        { name: "id_order", type: "INT", key: "FK", refTable: "tb_orders", refCol: "id_order" },
+        { name: "id_order", type: "INT", key: "FK", refTable: "tb_buyer_orders", refCol: "id_order" },
         { name: "return_reason", type: "VARCHAR(255)", key: "" },
         { name: "return_status", type: "VARCHAR(30)", key: "" }
       ]},
@@ -465,7 +465,7 @@
       ]},
       { id: "tb_refunds", name: "tb_refunds", desc: "Reembolsos emitidos al cliente", pos: { x: 2380, y: 820 }, cols: [
         { name: "id_refund", type: "INT", key: "PK" },
-        { name: "id_order", type: "INT", key: "FK", refTable: "tb_orders", refCol: "id_order" },
+        { name: "id_order", type: "INT", key: "FK", refTable: "tb_buyer_orders", refCol: "id_order" },
         { name: "id_payment", type: "INT", key: "FK", refTable: "tb_payments", refCol: "id_payment" },
         { name: "refund_amount", type: "DECIMAL(10,2)", key: "" },
         { name: "refund_status", type: "VARCHAR(30)", key: "" }
@@ -477,31 +477,31 @@
     //    tb_users = 10,000 y tb_people = 10,000
     // =====================================================================
     let tableCounts = {
-      'tb_logs': 36465,
-      'tbd_products_categories': 10465,
+      'tb_logs': 69175,
+      'tbd_products_categories': 16598,
       'tb_users': 10000,
       'tb_people': 10000,
-      'tb_user_addresses': 12450,
-      'tbd_address_components': 12450,
-      'tbd_user_payment_methods': 8920,
-      'tb_products': 7000,
-      'tbd_products_users_providers': 7420,
-      'tbd_users_wishlist_products': 15340,
-      'tb_carts': 6850,
-      'tbd_cart_items': 18940,
-      'tb_orders': 9480,
-      'tbd_order_items': 24610,
-      'tb_shipments': 8910,
-      'tb_payments': 9480,
-      'tb_payment_transaction': 10125,
-      'tb_order_cancellations': 570,
-      'tbd_cancellation_items': 890,
-      'tb_returns': 430,
-      'tbd_return_items': 680,
-      'tb_refunds': 845,
-      'tbc_categories': 101,
-      'tbc_payment_methods_types': 8,
-      'tb_payment_methods': 12
+      'tb_user_addresses': 7,
+      'tbd_address_components': 35,
+      'tbd_user_payment_methods': 6,
+      'tb_products': 7007,
+      'tbd_products_users_providers': 37,
+      'tbd_users_wishlist_products': 5,
+      'tb_carts': 5,
+      'tbd_carts_items': 22,
+      'tb_buyer_orders': 6,
+      'tbd_order_items': 32,
+      'tb_shipments': 4,
+      'tb_payments': 8,
+      'tb_payment_transactions': 24,
+      'tb_cancellations': 2,
+      'tbd_cancellation_items': 1,
+      'tb_returns': 1,
+      'tbd_return_items': 1,
+      'tb_refunds': 1,
+      'tbc_categories': 100,
+      'tbc_payment_methods_types': 5,
+      'tb_payment_methods': 5
     };
 
     // =====================================================================
@@ -535,20 +535,20 @@
       { name: "tg_users_wishlist_products_after_del", table: "tbd_users_wishlist_products", event: "AFTER DELETE", desc: "Registra producto retirado de favoritos." },
       { name: "tg_carts_after_insert", table: "tb_carts", event: "AFTER INSERT", desc: "Audita apertura de carrito de compras." },
       { name: "tg_carts_after_update", table: "tb_carts", event: "AFTER UPDATE", desc: "Actualiza estatus del carrito en logs." },
-      { name: "trg_tbd_cart_items_after_insert", table: "tbd_cart_items", event: "AFTER INSERT", desc: "Registra adición de artículo al carrito." },
-      { name: "trg_tbd_cart_items_after_update", table: "tbd_cart_items", event: "AFTER UPDATE", desc: "Audita cambio de cantidad en carrito." },
-      { name: "trg_tbd_cart_items_after_delete", table: "tbd_cart_items", event: "AFTER DELETE", desc: "Audita eliminación de ítem del carrito." },
-      { name: "trg_orders_after_insert", table: "tb_orders", event: "AFTER INSERT", desc: "Genera registro inicial de orden en tb_logs." },
-      { name: "trg_orders_after_update", table: "tb_orders", event: "AFTER UPDATE", desc: "Audita cambios de estatus y total de orden." },
+      { name: "trg_tbd_carts_items_after_insert", table: "tbd_carts_items", event: "AFTER INSERT", desc: "Registra adición de artículo al carrito." },
+      { name: "trg_tbd_carts_items_after_update", table: "tbd_carts_items", event: "AFTER UPDATE", desc: "Audita cambio de cantidad en carrito." },
+      { name: "trg_tbd_carts_items_after_delete", table: "tbd_carts_items", event: "AFTER DELETE", desc: "Audita eliminación de ítem del carrito." },
+      { name: "trg_buyer_orders_after_insert", table: "tb_buyer_orders", event: "AFTER INSERT", desc: "Genera registro inicial de orden en tb_logs." },
+      { name: "trg_buyer_orders_after_update", table: "tb_buyer_orders", event: "AFTER UPDATE", desc: "Audita cambios de estatus y total de orden." },
       { name: "trg_tbd_order_items_after_insert", table: "tbd_order_items", event: "AFTER INSERT", desc: "Descuenta stock automáticamente en tb_products." },
       { name: "trg_tbd_order_items_after_update", table: "tbd_order_items", event: "AFTER UPDATE", desc: "Recalcula subtotal y diferencia de inventario." },
       { name: "trg_shipments_after_insert", table: "tb_shipments", event: "AFTER INSERT", desc: "Registra generación de guía de envío." },
       { name: "trg_shipments_after_update", table: "tb_shipments", event: "AFTER UPDATE", desc: "Audita cambio de estatus logístico de entrega." },
       { name: "trg_payments_after_insert", table: "tb_payments", event: "AFTER INSERT", desc: "Registra intento o confirmación de pago." },
       { name: "trg_payments_after_update", table: "tb_payments", event: "AFTER UPDATE", desc: "Actualiza estatus de la orden tras pago aprobado." },
-      { name: "trg_payment_transaction_after_ins", table: "tb_payment_transaction", event: "AFTER INSERT", desc: "Guarda respuesta de pasarela en auditoría." },
-      { name: "trg_order_cancellations_after_ins", table: "tb_order_cancellations", event: "AFTER INSERT", desc: "Audita solicitud de cancelación de pedido." },
-      { name: "trg_order_cancellations_after_upd", table: "tb_order_cancellations", event: "AFTER UPDATE", desc: "Registra aprobación/rechazo de cancelación." },
+      { name: "trg_payment_transactions_after_ins", table: "tb_payment_transactions", event: "AFTER INSERT", desc: "Guarda respuesta de pasarela en auditoría." },
+      { name: "trg_cancellations_after_ins", table: "tb_cancellations", event: "AFTER INSERT", desc: "Audita solicitud de cancelación de pedido." },
+      { name: "trg_cancellations_after_upd", table: "tb_cancellations", event: "AFTER UPDATE", desc: "Registra aprobación/rechazo de cancelación." },
       { name: "trg_cancellation_items_after_ins", table: "tbd_cancellation_items", event: "AFTER INSERT", desc: "Reintegra stock de artículos cancelados." },
       { name: "trg_returns_after_insert", table: "tb_returns", event: "AFTER INSERT", desc: "Audita solicitud de devolución de producto." },
       { name: "trg_returns_after_update", table: "tb_returns", event: "AFTER UPDATE", desc: "Registra recepción y validación de devolución." },

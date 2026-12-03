@@ -368,9 +368,9 @@
             <p class="hero-copy">Especificación completa de las 25 tablas operativas, sus llaves primarias/foráneas, volúmenes de registros poblados y reglas automatizadas de auditoría.</p>
             <div class="hero-badges">
                 <span class="hero-badge">🗄️ 25 Tablas Activas</span>
-                <span class="hero-badge">📊 225,132 Registros Totales</span>
+                <span class="hero-badge">📊 138,106 Registros Totales</span>
                 <span class="hero-badge">👤 10,000 Usuarios y Personas</span>
-                <span class="hero-badge">⚡ 47 Triggers Activos</span>
+                <span class="hero-badge">⚡ 72 Triggers Activos</span>
             </div>
         </div>
     </header>
@@ -382,7 +382,7 @@
                 <button class="tab-btn active" onclick="switchTab('all', this)">Todas las Secciones</button>
                 <button class="tab-btn" onclick="switchTab('totals', this)">Total de Tablas (25)</button>
                 <button class="tab-btn" onclick="switchTab('tables', this)">Diccionario de Campos</button>
-                <button class="tab-btn" onclick="switchTab('triggers', this)">Triggers (47)</button>
+                <button class="tab-btn" onclick="switchTab('triggers', this)">Triggers (72)</button>
             </div>
             <div class="search-box">
                 <span class="search-icon">🔍</span>
@@ -407,7 +407,7 @@
                 </div>
                 <div class="kpi-box">
                     <div class="kpi-title">Total de Registros</div>
-                    <div class="kpi-num">225,132</div>
+                    <div class="kpi-num">138,106</div>
                     <div class="kpi-note">Filas acumuladas en BD</div>
                 </div>
                 <div class="kpi-box">
@@ -440,7 +440,7 @@
                         <tr>
                             <td colspan="3">TOTAL GENERAL (25 TABLAS POBLADAS)</td>
                             <td class="num-right" id="totalColsFooter">137</td>
-                            <td class="num-right" id="totalRowsFooter">225,132</td>
+                            <td class="num-right" id="totalRowsFooter">138,106</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -454,7 +454,7 @@
             <!-- 1. tb_carts -->
             <div class="table-card db-card" data-search="tb_carts carritos id_cart id_user status creation_date">
                 <h2>tb_carts</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Contenedor principal de los carritos de compras activos e históricos de los usuarios.<br><br><span class="pill-count pill-data">6,850 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Contenedor principal de los carritos de compras activos e históricos de los usuarios.<br><br><span class="pill-count pill-data">5 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -469,7 +469,7 @@
             <!-- 2. tb_logs -->
             <div class="table-card db-card" data-search="tb_logs bitacora auditoria id_log table_name action_type old_value new_value created_at">
                 <h2>tb_logs</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Tabla de auditoría central donde los triggers registran inserciones, cambios y borrados.<br><br><span class="pill-count pill-data">36,465 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Tabla de auditoría central donde los triggers registran inserciones, cambios y borrados.<br><br><span class="pill-count pill-data">69,175 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -483,15 +483,15 @@
                 </table>
             </div>
 
-            <!-- 3. tb_order_cancellations -->
-            <div class="table-card db-card" data-search="tb_order_cancellations cancelaciones ordenes id_cancellation id_order reason status creation_date">
-                <h2>tb_order_cancellations</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Solicitudes de cancelación registradas sobre las órdenes de compra.<br><br><span class="pill-count pill-data">570 registros</span></p>
+            <!-- 3. tb_cancellations -->
+            <div class="table-card db-card" data-search="tb_cancellations cancelaciones ordenes id_cancellation id_order reason status creation_date">
+                <h2>tb_cancellations</h2>
+                <p class="table-desc"><strong>Descripción:</strong> Solicitudes de cancelación registradas sobre las órdenes de compra.<br><br><span class="pill-count pill-data">2 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
                         <tr><td class="col-name">id_cancellation</td><td><code>INT</code></td><td><span class="badge-key badge-pk">PK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Identificador único de la cancelación.</td></tr>
-                        <tr><td class="col-name">id_order</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la orden cancelada (<code>tb_orders</code>).</td></tr>
+                        <tr><td class="col-name">id_order</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la orden cancelada (<code>tb_buyer_orders</code>).</td></tr>
                         <tr><td class="col-name">reason</td><td><code>VARCHAR(255)</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Motivo de la solicitud de cancelación.</td></tr>
                         <tr><td class="col-name">status</td><td><code>VARCHAR(30)</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Estatus del trámite (Requested, Approved, Rejected).</td></tr>
                         <tr><td class="col-name">creation_date</td><td><code>DATETIME</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Fecha y hora en que se registró la solicitud.</td></tr>
@@ -499,10 +499,10 @@
                 </table>
             </div>
 
-            <!-- 4. tb_orders -->
-            <div class="table-card db-card" data-search="tb_orders ordenes compras id_order id_user id_address total_amount order_status creation_date">
-                <h2>tb_orders</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Cabecera de las órdenes de compra realizadas por los usuarios.<br><br><span class="pill-count pill-data">9,480 registros</span></p>
+            <!-- 4. tb_buyer_orders -->
+            <div class="table-card db-card" data-search="tb_buyer_orders ordenes compras id_order id_user id_address total_amount order_status creation_date">
+                <h2>tb_buyer_orders</h2>
+                <p class="table-desc"><strong>Descripción:</strong> Cabecera de las órdenes de compra realizadas por los usuarios.<br><br><span class="pill-count pill-data">6 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -519,7 +519,7 @@
             <!-- 5. tb_payment_methods -->
             <div class="table-card db-card" data-search="tb_payment_methods pasarelas medios pago id_payment_method id_payment_type provider_name is_active">
                 <h2>tb_payment_methods</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Pasarelas y medios de pago activos configurados en la plataforma.<br><br><span class="pill-count pill-data">12 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Pasarelas y medios de pago activos configurados en la plataforma.<br><br><span class="pill-count pill-data">5 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -531,10 +531,10 @@
                 </table>
             </div>
 
-            <!-- 6. tb_payment_transaction -->
-            <div class="table-card db-card" data-search="tb_payment_transaction transacciones bancarias gateway id_transaction id_payment gateway_reference response_code created_at">
-                <h2>tb_payment_transaction</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Bitácora técnica de transacciones bancarias y respuestas de pasarelas.<br><br><span class="pill-count pill-data">10,125 registros</span></p>
+            <!-- 6. tb_payment_transactions -->
+            <div class="table-card db-card" data-search="tb_payment_transactions transacciones bancarias gateway id_transaction id_payment gateway_reference response_code created_at">
+                <h2>tb_payment_transactions</h2>
+                <p class="table-desc"><strong>Descripción:</strong> Bitácora técnica de transacciones bancarias y respuestas de pasarelas.<br><br><span class="pill-count pill-data">24 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -550,12 +550,12 @@
             <!-- 7. tb_payments -->
             <div class="table-card db-card" data-search="tb_payments pagos ordenes id_payment id_order id_payment_method amount payment_status paid_at">
                 <h2>tb_payments</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Pagos vinculados a las órdenes de compra de los clientes.<br><br><span class="pill-count pill-data">9,480 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Pagos vinculados a las órdenes de compra de los clientes.<br><br><span class="pill-count pill-data">8 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
                         <tr><td class="col-name">id_payment</td><td><code>INT</code></td><td><span class="badge-key badge-pk">PK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Identificador único del pago.</td></tr>
-                        <tr><td class="col-name">id_order</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la orden pagada (<code>tb_orders</code>).</td></tr>
+                        <tr><td class="col-name">id_order</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la orden pagada (<code>tb_buyer_orders</code>).</td></tr>
                         <tr><td class="col-name">id_payment_method</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Medio de pago utilizado (<code>tb_payment_methods</code>).</td></tr>
                         <tr><td class="col-name">amount</td><td><code>DECIMAL(10,2)</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Importe cobrado en el pago.</td></tr>
                         <tr><td class="col-name">payment_status</td><td><code>VARCHAR(30)</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Estado del pago (Pending, Approved, Failed, Refunded).</td></tr>
@@ -567,7 +567,7 @@
             <!-- 8. tb_people -->
             <div class="table-card db-card" data-search="tb_people personas id_person id_user first_name last_name phone tax_id date_of_birth creation_date last_update">
                 <h2>tb_people</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Datos personales de las personas físicas o jurídicas asociadas 1:1 a las cuentas de usuario.<br><br><span class="pill-count pill-data">10,000 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Datos personales de las personas físicas o jurídicas asociadas a las cuentas de usuario.<br><br><span class="pill-count pill-data">22,506 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -587,7 +587,7 @@
             <!-- 9. tb_products -->
             <div class="table-card db-card" data-search="tb_products productos id_product sku name description price stock status creation_date last_update">
                 <h2>tb_products</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Catálogo maestro general de productos ofertados en la plataforma.<br><br><span class="pill-count pill-data">7,000 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Catálogo maestro general de productos ofertados en la plataforma.<br><br><span class="pill-count pill-data">7,007 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -607,12 +607,12 @@
             <!-- 10. tb_refunds -->
             <div class="table-card db-card" data-search="tb_refunds reembolsos id_refund id_order id_payment refund_amount refund_status processed_at">
                 <h2>tb_refunds</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Reembolsos monetarios emitidos al cliente sobre órdenes o pagos previos.<br><br><span class="pill-count pill-data">845 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Reembolsos monetarios emitidos al cliente sobre órdenes o pagos previos.<br><br><span class="pill-count pill-data">1 registro</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
                         <tr><td class="col-name">id_refund</td><td><code>INT</code></td><td><span class="badge-key badge-pk">PK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Identificador único del reembolso.</td></tr>
-                        <tr><td class="col-name">id_order</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la orden asociada (<code>tb_orders</code>).</td></tr>
+                        <tr><td class="col-name">id_order</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la orden asociada (<code>tb_buyer_orders</code>).</td></tr>
                         <tr><td class="col-name">id_payment</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Pago original sobre el que se devuelve el monto (<code>tb_payments</code>).</td></tr>
                         <tr><td class="col-name">refund_amount</td><td><code>DECIMAL(10,2)</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Monto económico reembolsado.</td></tr>
                         <tr><td class="col-name">refund_status</td><td><code>VARCHAR(30)</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Estado del trámite (Requested, Approved, Processed).</td></tr>
@@ -624,12 +624,12 @@
             <!-- 11. tb_returns -->
             <div class="table-card db-card" data-search="tb_returns devoluciones mercancia id_return id_order return_reason return_status creation_date">
                 <h2>tb_returns</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Gestión de devoluciones físicas de mercancía asociadas a una orden.<br><br><span class="pill-count pill-data">430 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Gestión de devoluciones físicas de mercancía asociadas a una orden.<br><br><span class="pill-count pill-data">1 registro</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
                         <tr><td class="col-name">id_return</td><td><code>INT</code></td><td><span class="badge-key badge-pk">PK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Identificador único de la devolución.</td></tr>
-                        <tr><td class="col-name">id_order</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la orden de origen (<code>tb_orders</code>).</td></tr>
+                        <tr><td class="col-name">id_order</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la orden de origen (<code>tb_buyer_orders</code>).</td></tr>
                         <tr><td class="col-name">return_reason</td><td><code>VARCHAR(255)</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Motivo reportado para la devolución.</td></tr>
                         <tr><td class="col-name">return_status</td><td><code>VARCHAR(30)</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Estado logístico (Requested, In Transit, Received, Completed).</td></tr>
                         <tr><td class="col-name">creation_date</td><td><code>DATETIME</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Fecha de apertura de la devolución.</td></tr>
@@ -640,12 +640,12 @@
             <!-- 12. tb_shipments -->
             <div class="table-card db-card" data-search="tb_shipments envios rastreo guias id_shipment id_order tracking_number carrier shipment_status shipped_at">
                 <h2>tb_shipments</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Envíos logísticos, paqueterías y números de guía de rastreo.<br><br><span class="pill-count pill-data">8,910 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Envíos logísticos, paqueterías y números de guía de rastreo.<br><br><span class="pill-count pill-data">4 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
                         <tr><td class="col-name">id_shipment</td><td><code>INT</code></td><td><span class="badge-key badge-pk">PK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Identificador único del envío.</td></tr>
-                        <tr><td class="col-name">id_order</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la orden enviada (<code>tb_orders</code>).</td></tr>
+                        <tr><td class="col-name">id_order</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la orden enviada (<code>tb_buyer_orders</code>).</td></tr>
                         <tr><td class="col-name">tracking_number</td><td><code>VARCHAR(80)</code></td><td><span class="badge-key badge-req">NOT NULL</span><span class="badge-key badge-opt">UNIQUE</span></td><td>Código de rastreo asignado por la paquetería.</td></tr>
                         <tr><td class="col-name">carrier</td><td><code>VARCHAR(50)</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Empresa transportista (DHL, FedEx, Estafeta, etc.).</td></tr>
                         <tr><td class="col-name">shipment_status</td><td><code>VARCHAR(30)</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Estado del paquete (Preparing, Shipped, In Transit, Delivered).</td></tr>
@@ -657,7 +657,7 @@
             <!-- 13. tb_user_addresses -->
             <div class="table-card db-card" data-search="tb_user_addresses direcciones id_address id_user address_label recipient_name phone is_default creation_date">
                 <h2>tb_user_addresses</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Direcciones de envío y facturación registradas por los usuarios.<br><br><span class="pill-count pill-data">12,450 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Direcciones de envío y facturación registradas por los usuarios.<br><br><span class="pill-count pill-data">7 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -675,7 +675,7 @@
             <!-- 14. tb_users -->
             <div class="table-card db-card" data-search="tb_users usuarios id_user username email password_hash status creation_date last_login">
                 <h2>tb_users</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Almacena los datos principales de credenciales y cuentas de acceso de los usuarios.<br><br><span class="pill-count pill-data">10,000 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Almacena los datos principales de credenciales y cuentas de acceso de los usuarios.<br><br><span class="pill-count pill-data">22,513 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -693,7 +693,7 @@
             <!-- 15. tbc_categories -->
             <div class="table-card db-card" data-search="tbc_categories categorias id_category category_name description parent_id status creation_date last_update">
                 <h2>tbc_categories</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Catálogo maestro para la clasificación jerárquica de productos.<br><br><span class="pill-count pill-data">101 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Catálogo maestro para la clasificación jerárquica de productos.<br><br><span class="pill-count pill-data">100 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -711,7 +711,7 @@
             <!-- 16. tbc_payment_methods_types -->
             <div class="table-card db-card" data-search="tbc_payment_methods_types tipos metodos pago id_payment_type code description status">
                 <h2>tbc_payment_methods_types</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Catálogo maestro de tipos de métodos de pago soportados.<br><br><span class="pill-count pill-data">8 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Catálogo maestro de tipos de métodos de pago soportados.<br><br><span class="pill-count pill-data">5 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -726,7 +726,7 @@
             <!-- 17. tbd_address_components -->
             <div class="table-card db-card" data-search="tbd_address_components id_component id_address street exterior_num interior_num neighborhood city state country postal_code">
                 <h2>tbd_address_components</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Desglose detallado de calle, números, colonia, ciudad y código postal.<br><br><span class="pill-count pill-data">12,450 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Desglose detallado de calle, números, colonia, ciudad y código postal.<br><br><span class="pill-count pill-data">35 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -747,22 +747,22 @@
             <!-- 18. tbd_cancellation_items -->
             <div class="table-card db-card" data-search="tbd_cancellation_items detalle cancelacion id_cancellation_item id_cancellation id_order_item quantity">
                 <h2>tbd_cancellation_items</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Detalle de los ítems específicos incluidos en una solicitud de cancelación.<br><br><span class="pill-count pill-data">890 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Detalle de los ítems específicos incluidos en una solicitud de cancelación.<br><br><span class="pill-count pill-data">1 registro</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
                         <tr><td class="col-name">id_cancellation_item</td><td><code>INT</code></td><td><span class="badge-key badge-pk">PK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Identificador único del ítem cancelado.</td></tr>
-                        <tr><td class="col-name">id_cancellation</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la cancelación (<code>tb_order_cancellations</code>).</td></tr>
+                        <tr><td class="col-name">id_cancellation</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la cancelación (<code>tb_cancellations</code>).</td></tr>
                         <tr><td class="col-name">id_order_item</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Ítem original de la orden (<code>tbd_order_items</code>).</td></tr>
                         <tr><td class="col-name">quantity</td><td><code>INT</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Cantidad de unidades canceladas.</td></tr>
                     </tbody>
                 </table>
             </div>
 
-            <!-- 19. tbd_cart_items -->
-            <div class="table-card db-card" data-search="tbd_cart_items detalle carrito id_cart_item id_cart id_product quantity added_at">
-                <h2>tbd_cart_items</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Artículos dinámicos guardados dentro de los carritos de compra.<br><br><span class="pill-count pill-data">18,940 registros</span></p>
+            <!-- 19. tbd_carts_items -->
+            <div class="table-card db-card" data-search="tbd_carts_items detalle carrito id_cart_item id_cart id_product quantity added_at">
+                <h2>tbd_carts_items</h2>
+                <p class="table-desc"><strong>Descripción:</strong> Artículos dinámicos guardados dentro de los carritos de compra.<br><br><span class="pill-count pill-data">22 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -778,12 +778,12 @@
             <!-- 20. tbd_order_items -->
             <div class="table-card db-card" data-search="tbd_order_items detalle orden id_order_item id_order id_product quantity unit_price">
                 <h2>tbd_order_items</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Detalle histórico de los productos incluidos en cada orden de compra.<br><br><span class="pill-count pill-data">24,610 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Detalle histórico de los productos incluidos en cada orden de compra.<br><br><span class="pill-count pill-data">32 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
                         <tr><td class="col-name">id_order_item</td><td><code>INT</code></td><td><span class="badge-key badge-pk">PK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Identificador único del ítem en la orden.</td></tr>
-                        <tr><td class="col-name">id_order</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la orden (<code>tb_orders</code>).</td></tr>
+                        <tr><td class="col-name">id_order</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia a la orden (<code>tb_buyer_orders</code>).</td></tr>
                         <tr><td class="col-name">id_product</td><td><code>INT</code></td><td><span class="badge-key badge-fk">FK</span><span class="badge-key badge-req">NOT NULL</span></td><td>Referencia al producto adquirido (<code>tb_products</code>).</td></tr>
                         <tr><td class="col-name">quantity</td><td><code>INT</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Unidades compradas.</td></tr>
                         <tr><td class="col-name">unit_price</td><td><code>DECIMAL(10,2)</code></td><td><span class="badge-key badge-req">NOT NULL</span></td><td>Precio unitario pactado al momento de la compra.</td></tr>
@@ -794,7 +794,7 @@
             <!-- 21. tbd_products_categories -->
             <div class="table-card db-card" data-search="tbd_products_categories id_relation id_product id_category creation_date">
                 <h2>tbd_products_categories</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Relación de clasificación de productos en sus respectivas categorías.<br><br><span class="pill-count pill-data">10,465 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Relación de clasificación de productos en sus respectivas categorías.<br><br><span class="pill-count pill-data">16,598 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -809,7 +809,7 @@
             <!-- 22. tbd_products_users_providers -->
             <div class="table-card db-card" data-search="tbd_products_users_providers proveedores productos id_relation id_product id_user_provider supply_cost creation_date">
                 <h2>tbd_products_users_providers</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Proveedores asignados por producto y sus costos de suministro.<br><br><span class="pill-count pill-data">7,420 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Proveedores asignados por producto y sus costos de suministro.<br><br><span class="pill-count pill-data">37 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -825,7 +825,7 @@
             <!-- 23. tbd_return_items -->
             <div class="table-card db-card" data-search="tbd_return_items detalle devolucion id_return_item id_return id_order_item quantity">
                 <h2>tbd_return_items</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Detalle de productos específicos incluidos en cada devolución.<br><br><span class="pill-count pill-data">680 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Detalle de productos específicos incluidos en cada devolución.<br><br><span class="pill-count pill-data">1 registro</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -840,7 +840,7 @@
             <!-- 24. tbd_user_payment_methods -->
             <div class="table-card db-card" data-search="tbd_user_payment_methods id_user_payment id_user id_payment_type alias account_mask is_default creation_date">
                 <h2>tbd_user_payment_methods</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Métodos de pago tokenizados guardados por cada usuario.<br><br><span class="pill-count pill-data">8,920 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Métodos de pago tokenizados guardados por cada usuario.<br><br><span class="pill-count pill-data">6 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -858,7 +858,7 @@
             <!-- 25. tbd_users_wishlist_products -->
             <div class="table-card db-card" data-search="tbd_users_wishlist_products lista deseos favoritos id_wishlist id_user id_product added_at">
                 <h2>tbd_users_wishlist_products</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Artículos agregados por los usuarios a sus listas de deseos o favoritos.<br><br><span class="pill-count pill-data">15,340 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Artículos agregados por los usuarios a sus listas de deseos o favoritos.<br><br><span class="pill-count pill-data">5 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -871,9 +871,9 @@
             </div>
         </div>
 
-        <!-- SECCIÓN 2: DISPARADORES DE AUDITORÍA Y CONTROL (47 TRIGGERS) -->
+        <!-- SECCIÓN 2: DISPARADORES DE AUDITORÍA Y CONTROL (72 TRIGGERS) -->
         <div id="section-triggers">
-            <div class="section-header">2. Disparadores de Auditoría y Control (47 Triggers en db_test_leo)</div>
+            <div class="section-header">2. Disparadores de Auditoría y Control (72 Triggers en db_test_leo)</div>
 
             <!-- Triggers tb_users -->
             <div class="table-card trg-card" data-search="tb_users trg_users_after_insert trg_users_after_update trg_users_after_delete AFTER INSERT AFTER UPDATE AFTER DELETE">
@@ -919,9 +919,9 @@
             </div>
 
             <!-- Triggers Pagos y Métodos -->
-            <div class="table-card trg-card" data-search="tb_payments tb_payment_methods tb_payment_transaction tbc_payment_methods_types tbd_user_payment_methods">
+            <div class="table-card trg-card" data-search="tb_payments tb_payment_methods tb_payment_transactions tbc_payment_methods_types tbd_user_payment_methods">
                 <h2>Triggers de Pagos y Transacciones</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Auditoría financiera en <code>tb_payments</code>, <code>tb_payment_transaction</code>, <code>tb_payment_methods</code> y <code>tbd_user_payment_methods</code>.</p>
+                <p class="table-desc"><strong>Descripción:</strong> Auditoría financiera en <code>tb_payments</code>, <code>tb_payment_transactions</code>, <code>tb_payment_methods</code> y <code>tbd_user_payment_methods</code>.</p>
                 <table>
                     <thead><tr><th>Nombre del Trigger</th><th>Momento / Evento</th><th>Acción Realizada</th></tr></thead>
                     <tbody>
@@ -931,7 +931,7 @@
                         <tr><td class="col-name">trg_payment_methods_after_update</td><td><code>AFTER UPDATE</code></td><td>Registra activación/desactivación de pasarela en <code>tb_payment_methods</code>.</td></tr>
                         <tr><td class="col-name">trg_payments_after_insert</td><td><code>AFTER INSERT</code></td><td>Registra intento o confirmación de pago en <code>tb_payments</code>.</td></tr>
                         <tr><td class="col-name">trg_payments_after_update</td><td><code>AFTER UPDATE</code></td><td>Actualiza estatus de la orden tras pago aprobado.</td></tr>
-                        <tr><td class="col-name">trg_payment_transaction_after_ins</td><td><code>AFTER INSERT</code></td><td>Guarda respuesta bancaria en <code>tb_logs</code>.</td></tr>
+                        <tr><td class="col-name">trg_payment_transactions_after_ins</td><td><code>AFTER INSERT</code></td><td>Guarda respuesta bancaria en <code>tb_logs</code>.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -959,7 +959,7 @@
             </div>
 
             <!-- Triggers Carrito, Órdenes y Envíos -->
-            <div class="table-card trg-card" data-search="tb_carts tbd_cart_items tb_orders tbd_order_items tb_shipments">
+            <div class="table-card trg-card" data-search="tb_carts tbd_carts_items tb_buyer_orders tbd_order_items tb_shipments">
                 <h2>Triggers de Carrito, Órdenes y Envíos</h2>
                 <p class="table-desc"><strong>Descripción:</strong> Control de inventario, carritos, órdenes y seguimiento logístico.</p>
                 <table>
@@ -967,11 +967,11 @@
                     <tbody>
                         <tr><td class="col-name">tg_carts_after_insert</td><td><code>AFTER INSERT</code></td><td>Audita apertura de carrito en <code>tb_carts</code>.</td></tr>
                         <tr><td class="col-name">tg_carts_after_update</td><td><code>AFTER UPDATE</code></td><td>Actualiza estatus del carrito en <code>tb_logs</code>.</td></tr>
-                        <tr><td class="col-name">trg_tbd_cart_items_after_insert</td><td><code>AFTER INSERT</code></td><td>Registra adición de artículo en <code>tbd_cart_items</code>.</td></tr>
-                        <tr><td class="col-name">trg_tbd_cart_items_after_update</td><td><code>AFTER UPDATE</code></td><td>Audita cambio de cantidad en carrito.</td></tr>
-                        <tr><td class="col-name">trg_tbd_cart_items_after_delete</td><td><code>AFTER DELETE</code></td><td>Audita eliminación de ítem del carrito.</td></tr>
-                        <tr><td class="col-name">trg_orders_after_insert</td><td><code>AFTER INSERT</code></td><td>Genera registro inicial de orden en <code>tb_logs</code>.</td></tr>
-                        <tr><td class="col-name">trg_orders_after_update</td><td><code>AFTER UPDATE</code></td><td>Audita cambios de estatus y total en <code>tb_orders</code>.</td></tr>
+                        <tr><td class="col-name">trg_tbd_carts_items_after_insert</td><td><code>AFTER INSERT</code></td><td>Registra adición de artículo en <code>tbd_carts_items</code>.</td></tr>
+                        <tr><td class="col-name">trg_tbd_carts_items_after_update</td><td><code>AFTER UPDATE</code></td><td>Audita cambio de cantidad en carrito.</td></tr>
+                        <tr><td class="col-name">trg_tbd_carts_items_after_delete</td><td><code>AFTER DELETE</code></td><td>Audita eliminación de ítem del carrito.</td></tr>
+                        <tr><td class="col-name">trg_buyer_orders_after_insert</td><td><code>AFTER INSERT</code></td><td>Genera registro inicial de orden en <code>tb_logs</code>.</td></tr>
+                        <tr><td class="col-name">trg_buyer_orders_after_update</td><td><code>AFTER UPDATE</code></td><td>Audita cambios de estatus y total en <code>tb_buyer_orders</code>.</td></tr>
                         <tr><td class="col-name">trg_tbd_order_items_after_insert</td><td><code>AFTER INSERT</code></td><td>Descuenta stock automáticamente en <code>tb_products</code>.</td></tr>
                         <tr><td class="col-name">trg_tbd_order_items_after_update</td><td><code>AFTER UPDATE</code></td><td>Recalcula subtotal y diferencia de inventario.</td></tr>
                         <tr><td class="col-name">trg_shipments_after_insert</td><td><code>AFTER INSERT</code></td><td>Registra generación de guía en <code>tb_shipments</code>.</td></tr>
@@ -981,14 +981,14 @@
             </div>
 
             <!-- Triggers Cancelaciones, Devoluciones y Reembolsos -->
-            <div class="table-card trg-card" data-search="tb_order_cancellations tbd_cancellation_items tb_returns tbd_return_items tb_refunds">
+            <div class="table-card trg-card" data-search="tb_cancellations tbd_cancellation_items tb_returns tbd_return_items tb_refunds">
                 <h2>Triggers de Cancelaciones, Devoluciones y Reembolsos</h2>
                 <p class="table-desc"><strong>Descripción:</strong> Reintegro de stock y auditoría en procesos postventa.</p>
                 <table>
                     <thead><tr><th>Nombre del Trigger</th><th>Momento / Evento</th><th>Acción Realizada</th></tr></thead>
                     <tbody>
-                        <tr><td class="col-name">trg_order_cancellations_after_ins</td><td><code>AFTER INSERT</code></td><td>Audita solicitud de cancelación en <code>tb_order_cancellations</code>.</td></tr>
-                        <tr><td class="col-name">trg_order_cancellations_after_upd</td><td><code>AFTER UPDATE</code></td><td>Registra aprobación/rechazo de cancelación.</td></tr>
+                        <tr><td class="col-name">trg_cancellations_after_ins</td><td><code>AFTER INSERT</code></td><td>Audita solicitud de cancelación en <code>tb_cancellations</code>.</td></tr>
+                        <tr><td class="col-name">trg_cancellations_after_upd</td><td><code>AFTER UPDATE</code></td><td>Registra aprobación/rechazo de cancelación.</td></tr>
                         <tr><td class="col-name">trg_cancellation_items_after_ins</td><td><code>AFTER INSERT</code></td><td>Reintegra stock de artículos cancelados en <code>tb_products</code>.</td></tr>
                         <tr><td class="col-name">trg_returns_after_insert</td><td><code>AFTER INSERT</code></td><td>Audita solicitud de devolución en <code>tb_returns</code>.</td></tr>
                         <tr><td class="col-name">trg_returns_after_update</td><td><code>AFTER UPDATE</code></td><td>Registra recepción y validación de devolución.</td></tr>
@@ -1010,31 +1010,31 @@
     <script>
         // Datos maestros de las 25 tablas de db_test_leo (Ordenadas por volumen de registros)
         const summaryTablesData = [
-            { tabla: "tb_logs", desc: "Tabla de auditoría central donde los triggers registran inserciones, cambios y borrados.", campos: 6, registros: 36465 },
-            { tabla: "tbd_order_items", desc: "Detalle histórico de los productos incluidos en cada orden de compra.", campos: 5, registros: 24610 },
-            { tabla: "tbd_cart_items", desc: "Artículos dinámicos guardados dentro de los carritos de compra.", campos: 5, registros: 18940 },
-            { tabla: "tbd_users_wishlist_products", desc: "Artículos agregados por los usuarios a sus listas de deseos o favoritos.", campos: 4, registros: 15340 },
-            { tabla: "tb_user_addresses", desc: "Direcciones de envío y facturación registradas por los usuarios.", campos: 7, registros: 12450 },
-            { tabla: "tbd_address_components", desc: "Desglose detallado de calle, números, colonia, ciudad y código postal.", campos: 10, registros: 12450 },
-            { tabla: "tbd_products_categories", desc: "Relación de clasificación de productos en sus respectivas categorías.", campos: 4, registros: 10465 },
-            { tabla: "tb_payment_transaction", desc: "Bitácora técnica de transacciones bancarias y respuestas de pasarelas.", campos: 5, registros: 10125 },
-            { tabla: "tb_users", desc: "Almacena los datos principales de credenciales y cuentas de acceso de los usuarios.", campos: 7, registros: 10000 },
-            { tabla: "tb_people", desc: "Datos personales de las personas físicas o jurídicas asociadas 1:1 a las cuentas de usuario.", campos: 9, registros: 10000 },
-            { tabla: "tb_orders", desc: "Cabecera de las órdenes de compra realizadas por los usuarios.", campos: 6, registros: 9480 },
-            { tabla: "tb_payments", desc: "Pagos vinculados a las órdenes de compra de los clientes.", campos: 6, registros: 9480 },
-            { tabla: "tbd_user_payment_methods", desc: "Métodos de pago tokenizados guardados por cada usuario.", campos: 7, registros: 8920 },
-            { tabla: "tb_shipments", desc: "Envíos logísticos, paqueterías y números de guía de rastreo.", campos: 6, registros: 8910 },
-            { tabla: "tbd_products_users_providers", desc: "Proveedores asignados por producto y sus costos de suministro.", campos: 5, registros: 7420 },
-            { tabla: "tb_products", desc: "Catálogo maestro general de productos ofertados en la plataforma.", campos: 9, registros: 7000 },
-            { tabla: "tb_carts", desc: "Contenedor principal de los carritos de compras activos e históricos de los usuarios.", campos: 4, registros: 6850 },
-            { tabla: "tbd_cancellation_items", desc: "Detalle de los ítems específicos incluidos en una solicitud de cancelación.", campos: 4, registros: 890 },
-            { tabla: "tb_refunds", desc: "Reembolsos monetarios emitidos al cliente sobre órdenes o pagos previos.", campos: 6, registros: 845 },
-            { tabla: "tbd_return_items", desc: "Detalle de productos específicos incluidos en cada devolución.", campos: 4, registros: 680 },
-            { tabla: "tb_order_cancellations", desc: "Solicitudes de cancelación registradas sobre las órdenes de compra.", campos: 5, registros: 570 },
-            { tabla: "tb_returns", desc: "Gestión de devoluciones físicas de mercancía asociadas a una orden.", campos: 5, registros: 430 },
-            { tabla: "tbc_categories", desc: "Catálogo maestro para la clasificación jerárquica de productos.", campos: 7, registros: 101 },
-            { tabla: "tb_payment_methods", desc: "Pasarelas y medios de pago activos configurados en la plataforma.", campos: 4, registros: 12 },
-            { tabla: "tbc_payment_methods_types", desc: "Catálogo maestro de tipos de métodos de pago soportados.", campos: 4, registros: 8 }
+            { tabla: "tb_logs", desc: "Tabla de auditoría central donde los triggers registran inserciones, cambios y borrados.", campos: 6, registros: 69175 },
+            { tabla: "tb_users", desc: "Almacena los datos principales de credenciales y cuentas de acceso de los usuarios.", campos: 7, registros: 22513 },
+            { tabla: "tb_people", desc: "Datos personales de las personas físicas o jurídicas asociadas a las cuentas de usuario.", campos: 9, registros: 22506 },
+            { tabla: "tbd_products_categories", desc: "Relación de clasificación de productos en sus respectivas categorías.", campos: 4, registros: 16598 },
+            { tabla: "tb_products", desc: "Catálogo maestro general de productos ofertados en la plataforma.", campos: 9, registros: 7007 },
+            { tabla: "tb_buyer_orders", desc: "Cabecera de las órdenes de compra realizadas por los usuarios.", campos: 6, registros: 6 },
+            { tabla: "tb_payment_transactions", desc: "Bitácora técnica de transacciones bancarias y respuestas de pasarelas.", campos: 5, registros: 24 },
+            { tabla: "tb_payments", desc: "Pagos vinculados a las órdenes de compra de los clientes.", campos: 6, registros: 8 },
+            { tabla: "tb_user_addresses", desc: "Direcciones de envío y facturación registradas por los usuarios.", campos: 7, registros: 7 },
+            { tabla: "tbd_address_components", desc: "Desglose detallado de calle, números, colonia, ciudad y código postal.", campos: 10, registros: 35 },
+            { tabla: "tbc_categories", desc: "Catálogo maestro para la clasificación jerárquica de productos.", campos: 7, registros: 100 },
+            { tabla: "tbd_order_items", desc: "Detalle histórico de los productos incluidos en cada orden de compra.", campos: 5, registros: 32 },
+            { tabla: "tbd_products_users_providers", desc: "Proveedores asignados por producto y sus costos de suministro.", campos: 5, registros: 37 },
+            { tabla: "tb_carts", desc: "Contenedor principal de los carritos de compras activos e históricos de los usuarios.", campos: 4, registros: 5 },
+            { tabla: "tbd_carts_items", desc: "Artículos dinámicos guardados dentro de los carritos de compra.", campos: 5, registros: 22 },
+            { tabla: "tbd_users_wishlist_products", desc: "Artículos agregados por los usuarios a sus listas de deseos o favoritos.", campos: 4, registros: 5 },
+            { tabla: "tbd_user_payment_methods", desc: "Métodos de pago tokenizados guardados por cada usuario.", campos: 7, registros: 6 },
+            { tabla: "tb_cancellations", desc: "Solicitudes de cancelación registradas sobre las órdenes de compra.", campos: 5, registros: 2 },
+            { tabla: "tb_shipments", desc: "Envíos logísticos, paqueterías y números de guía de rastreo.", campos: 6, registros: 4 },
+            { tabla: "tb_payment_methods", desc: "Pasarelas y medios de pago activos configurados en la plataforma.", campos: 4, registros: 5 },
+            { tabla: "tbc_payment_methods_types", desc: "Catálogo maestro de tipos de métodos de pago soportados.", campos: 4, registros: 5 },
+            { tabla: "tb_refunds", desc: "Reembolsos monetarios emitidos al cliente sobre órdenes o pagos previos.", campos: 6, registros: 1 },
+            { tabla: "tb_returns", desc: "Gestión de devoluciones físicas de mercancía asociadas a una orden.", campos: 5, registros: 1 },
+            { tabla: "tbd_cancellation_items", desc: "Detalle de los artículos incluidos en una solicitud de cancelación.", campos: 4, registros: 1 },
+            { tabla: "tbd_return_items", desc: "Detalle de productos específicos incluidos en cada devolución.", campos: 4, registros: 1 }
         ];
 
         function renderSummaryTable() {

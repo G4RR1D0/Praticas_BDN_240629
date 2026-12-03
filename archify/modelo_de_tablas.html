@@ -166,9 +166,26 @@
     });
 
     const trigDiv = document.getElementById('triggers-container');
-    dbData.triggers.forEach(tr => {
-      trigDiv.innerHTML += `<div class="trigger-card"><div class="trigger-title">⚡ ${tr.name} (${tr.table})</div><div style="font-size:0.85rem; color:#c7d2fe;">${tr.desc}</div></div>`;
-    });
+    function renderTriggers(triggers) {
+      trigDiv.innerHTML = triggers.map(tr =>
+        `<div class="trigger-card"><div class="trigger-title">⚡ ${tr.name} (${tr.table || tr.target_table})</div><div style="font-size:0.85rem; color:#c7d2fe;">${tr.desc || tr.description}</div></div>`
+      ).join('');
+    }
+
+    renderTriggers(dbData.triggers);
+
+    fetch("./modelo_de_tablas2.json")
+      .then(response => {
+        if (!response.ok) throw new Error("No se pudo cargar el modelo completo.");
+        return response.json();
+      })
+      .then(data => {
+        dbData.triggers = data.triggers;
+        renderTriggers(dbData.triggers);
+      })
+      .catch(() => {
+        renderTriggers(dbData.triggers);
+      });
   </script>
 </body>
 </html>

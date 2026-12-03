@@ -1,222 +1,921 @@
-{
-  "project": "db_test_7b",
-  "version": "1.0",
-  "tables": [
-    {
-      "name": "tb_users",
-      "columns": [
-        { "name": "ID", "type": "INT", "pk": true, "autoIncrement": true },
-        { "name": "email", "type": "VARCHAR(190)" },
-        { "name": "nick", "type": "VARCHAR(50)" },
-        { "name": "password", "type": "VARCHAR(255)" },
-        { "name": "creation_date", "type": "DATETIME" },
-        { "name": "last_update", "type": "DATETIME" },
-        { "name": "last_login", "type": "DATETIME" },
-        { "name": "status", "type": "BIT(1)" }
-      ]
-    },
-    {
-      "name": "tb_carts",
-      "columns": [
-        { "name": "ID", "type": "INT", "pk": true, "autoIncrement": true },
-        { "name": "user_ID", "type": "INT", "fk": true, "unique": true, "ref": "tb_users.ID" },
-        { "name": "status", "type": "BIT(1)" },
-        { "name": "creation_date", "type": "DATETIME" },
-        { "name": "last_update", "type": "DATETIME" }
-      ]
-    },
-    {
-      "name": "tb_products",
-      "columns": [
-        { "name": "ID", "type": "INT", "pk": true, "autoIncrement": true },
-        { "name": "SKU", "type": "VARCHAR(50)", "unique": true },
-        { "name": "name", "type": "VARCHAR(255)" },
-        { "name": "description", "type": "TEXT" },
-        { "name": "current_price", "type": "DECIMAL(10,2)" },
-        { "name": "current_stock", "type": "INT" },
-        { "name": "status", "type": "BIT(1)" },
-        { "name": "creation_date", "type": "DATETIME" },
-        { "name": "last_update", "type": "DATETIME" }
-      ]
-    },
-    {
-      "name": "tbc_categories",
-      "columns": [
-        { "name": "ID", "type": "INT", "pk": true, "autoIncrement": true },
-        { "name": "name", "type": "VARCHAR(120)" },
-        { "name": "description", "type": "TEXT" },
-        { "name": "sup_id_category", "type": "INT", "fk": true, "ref": "tbc_categories.ID" },
-        { "name": "status", "type": "BIT(1)" },
-        { "name": "creation_date", "type": "DATETIME" },
-        { "name": "last_update", "type": "DATETIME" }
-      ]
-    },
-    {
-      "name": "tbd_products_categories",
-      "columns": [
-        { "name": "category_ID", "type": "INT", "pk": true, "fk": true, "ref": "tbc_categories.ID" },
-        { "name": "product_ID", "type": "INT", "pk": true, "fk": true, "ref": "tb_products.ID" },
-        { "name": "status", "type": "BIT(1)" },
-        { "name": "creation_date", "type": "DATETIME" },
-        { "name": "last_update", "type": "DATETIME" }
-      ]
-    },
-    {
-      "name": "tbd_products_users",
-      "columns": [
-        { "name": "user_ID", "type": "INT", "pk": true, "fk": true, "ref": "tb_users.ID" },
-        { "name": "product_ID", "type": "INT", "pk": true, "fk": true, "ref": "tb_products.ID" },
-        { "name": "type_ownership", "type": "ENUM('PURCHASED','FAVORITE')" },
-        { "name": "status", "type": "BIT(1)" },
-        { "name": "available_date", "type": "DATETIME" },
-        { "name": "creation_date", "type": "DATETIME" },
-        { "name": "last_update", "type": "DATETIME" }
-      ]
-    },
-    {
-      "name": "tbd_users_wishlist_products",
-      "columns": [
-        { "name": "user_ID", "type": "INT", "pk": true, "fk": true, "ref": "tb_users.ID" },
-        { "name": "product_ID", "type": "INT", "pk": true, "fk": true, "ref": "tb_products.ID" },
-        { "name": "status", "type": "BIT(1)" },
-        { "name": "creation_date", "type": "DATETIME" },
-        { "name": "last_update", "type": "DATETIME" }
-      ]
-    },
-    {
-      "name": "tb_buyer_orders",
-      "columns": [
-        { "name": "ID", "type": "INT", "pk": true, "autoIncrement": true },
-        { "name": "seller_ID", "type": "INT", "fk": true, "ref": "tb_users.ID" },
-        { "name": "subtotal", "type": "DECIMAL(12,2)" },
-        { "name": "shipping_cost", "type": "DECIMAL(12,2)" },
-        { "name": "fulfillment_status", "type": "ENUM('PENDING','SHIPPED','DELIVERED','CANCELLED')" },
-        { "name": "status", "type": "BIT(1)" },
-        { "name": "creation_date", "type": "DATETIME" },
-        { "name": "last_update", "type": "DATETIME" }
-      ]
-    },
-    {
-      "name": "tb_logs",
-      "columns": [
-        { "name": "ID", "type": "INT", "pk": true, "autoIncrement": true },
-        { "name": "table_name", "type": "VARCHAR(80)" },
-        { "name": "table_operation", "type": "ENUM('INSERT','UPDATE','DELETE')" },
-        { "name": "db_user", "type": "VARCHAR(80)" },
-        { "name": "operation_date", "type": "DATETIME" },
-        { "name": "table_descripcion", "type": "TEXT" },
-        { "name": "operation_status", "type": "BIT(1)" }
-      ]
-    },
-    {
-      "name": "tbd_cart_items",
-      "columns": [
-        { "name": "cart_ID", "type": "INT", "pk": true, "fk": true, "ref": "tb_carts.ID" },
-        { "name": "product_ID", "type": "INT", "pk": true, "fk": true, "ref": "tb_products.ID" },
-        { "name": "quantity", "type": "INT" },
-        { "name": "price_at_addition", "type": "DECIMAL(10,2)" },
-        { "name": "status", "type": "BIT(1)" }
-      ]
-    },
-    {
-      "name": "tbd_order_items",
-      "columns": [
-        { "name": "order_ID", "type": "INT", "pk": true, "fk": true, "ref": "tb_buyer_orders.ID" },
-        { "name": "product_ID", "type": "INT", "pk": true, "fk": true, "ref": "tb_products.ID" },
-        { "name": "unit_price", "type": "DECIMAL(10,2)" },
-        { "name": "quantity", "type": "INT" }
-      ]
-    },
-    {
-      "name": "tb_addresses",
-      "columns": [
-        { "name": "ID", "type": "INT", "pk": true, "autoIncrement": true },
-        { "name": "user_ID", "type": "INT", "fk": true, "ref": "tb_users.ID" },
-        { "name": "address_line", "type": "VARCHAR(255)" },
-        { "name": "city", "type": "VARCHAR(100)" },
-        { "name": "postal_code", "type": "VARCHAR(20)" },
-        { "name": "status", "type": "BIT(1)" }
-      ]
-    },
-    {
-      "name": "tb_payments",
-      "columns": [
-        { "name": "ID", "type": "INT", "pk": true, "autoIncrement": true },
-        { "name": "order_ID", "type": "INT", "fk": true, "ref": "tb_buyer_orders.ID" },
-        { "name": "payment_method", "type": "VARCHAR(50)" },
-        { "name": "amount", "type": "DECIMAL(12,2)" },
-        { "name": "payment_date", "type": "DATETIME" }
-      ]
-    },
-    {
-      "name": "tb_reviews",
-      "columns": [
-        { "name": "ID", "type": "INT", "pk": true, "autoIncrement": true },
-        { "name": "user_ID", "type": "INT", "fk": true, "ref": "tb_users.ID" },
-        { "name": "product_ID", "type": "INT", "fk": true, "ref": "tb_products.ID" },
-        { "name": "rating", "type": "INT" },
-        { "name": "comment", "type": "TEXT" },
-        { "name": "creation_date", "type": "DATETIME" }
-      ]
-    },
-    {
-      "name": "tb_roles",
-      "columns": [
-        { "name": "ID", "type": "INT", "pk": true, "autoIncrement": true },
-        { "name": "role_name", "type": "VARCHAR(50)" },
-        { "name": "description", "type": "VARCHAR(255)" }
-      ]
-    },
-    {
-      "name": "tbd_user_roles",
-      "columns": [
-        { "name": "user_ID", "type": "INT", "pk": true, "fk": true, "ref": "tb_users.ID" },
-        { "name": "role_ID", "type": "INT", "pk": true, "fk": true, "ref": "tb_roles.ID" }
-      ]
-    }
-  ],
-  "triggers": [
-    {
-      "name": "trg_after_insert_buyer_orders",
-      "target_table": "tb_buyer_orders",
-      "timing": "AFTER",
-      "event": "INSERT",
-      "description": "Audita la creación de órdenes de compra registrando ID y fulfillment_status en tb_logs."
-    },
-    {
-      "name": "trg_after_update_buyer_orders",
-      "target_table": "tb_buyer_orders",
-      "timing": "AFTER",
-      "event": "UPDATE",
-      "description": "Audita los cambios en el estado de envío y estatus lógico guardando el estado previo y nuevo en tb_logs."
-    },
-    {
-      "name": "trg_after_delete_buyer_orders",
-      "target_table": "tb_buyer_orders",
-      "timing": "AFTER",
-      "event": "DELETE",
-      "description": "Registra la eliminación física de órdenes de compra en tb_logs."
-    },
-    {
-      "name": "tg_carts_after_insert",
-      "target_table": "tb_carts",
-      "timing": "AFTER",
-      "event": "INSERT",
-      "description": "Inserta un registro de auditoría en tb_logs tras la inserción de un carrito."
-    },
-    {
-      "name": "tg_carts_after_update",
-      "target_table": "tb_carts",
-      "timing": "AFTER",
-      "event": "UPDATE",
-      "description": "Inserta un registro en tb_logs cuando cambia el estado de un carrito."
-    },
-    {
-      "name": "tg_carts_after_delete",
-      "target_table": "tb_carts",
-      "timing": "AFTER",
-      "event": "DELETE",
-      "description": "Registra en tb_logs cuando un carrito es eliminado."
-    }
-  ]
+﻿{
+    "project":  "db_test_7b",
+    "version":  "1.0",
+    "tables":  [
+                   {
+                       "name":  "tb_users",
+                       "columns":  [
+                                       {
+                                           "name":  "ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "autoIncrement":  true
+                                       },
+                                       {
+                                           "name":  "email",
+                                           "type":  "VARCHAR(190)"
+                                       },
+                                       {
+                                           "name":  "nick",
+                                           "type":  "VARCHAR(50)"
+                                       },
+                                       {
+                                           "name":  "password",
+                                           "type":  "VARCHAR(255)"
+                                       },
+                                       {
+                                           "name":  "creation_date",
+                                           "type":  "DATETIME"
+                                       },
+                                       {
+                                           "name":  "last_update",
+                                           "type":  "DATETIME"
+                                       },
+                                       {
+                                           "name":  "last_login",
+                                           "type":  "DATETIME"
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "BIT(1)"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tb_carts",
+                       "columns":  [
+                                       {
+                                           "name":  "ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "autoIncrement":  true
+                                       },
+                                       {
+                                           "name":  "user_ID",
+                                           "type":  "INT",
+                                           "fk":  true,
+                                           "unique":  true,
+                                           "ref":  "tb_users.ID"
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "BIT(1)"
+                                       },
+                                       {
+                                           "name":  "creation_date",
+                                           "type":  "DATETIME"
+                                       },
+                                       {
+                                           "name":  "last_update",
+                                           "type":  "DATETIME"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tb_products",
+                       "columns":  [
+                                       {
+                                           "name":  "ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "autoIncrement":  true
+                                       },
+                                       {
+                                           "name":  "SKU",
+                                           "type":  "VARCHAR(50)",
+                                           "unique":  true
+                                       },
+                                       {
+                                           "name":  "name",
+                                           "type":  "VARCHAR(255)"
+                                       },
+                                       {
+                                           "name":  "description",
+                                           "type":  "TEXT"
+                                       },
+                                       {
+                                           "name":  "current_price",
+                                           "type":  "DECIMAL(10,2)"
+                                       },
+                                       {
+                                           "name":  "current_stock",
+                                           "type":  "INT"
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "BIT(1)"
+                                       },
+                                       {
+                                           "name":  "creation_date",
+                                           "type":  "DATETIME"
+                                       },
+                                       {
+                                           "name":  "last_update",
+                                           "type":  "DATETIME"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tbc_categories",
+                       "columns":  [
+                                       {
+                                           "name":  "ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "autoIncrement":  true
+                                       },
+                                       {
+                                           "name":  "name",
+                                           "type":  "VARCHAR(120)"
+                                       },
+                                       {
+                                           "name":  "description",
+                                           "type":  "TEXT"
+                                       },
+                                       {
+                                           "name":  "sup_id_category",
+                                           "type":  "INT",
+                                           "fk":  true,
+                                           "ref":  "tbc_categories.ID"
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "BIT(1)"
+                                       },
+                                       {
+                                           "name":  "creation_date",
+                                           "type":  "DATETIME"
+                                       },
+                                       {
+                                           "name":  "last_update",
+                                           "type":  "DATETIME"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tbd_products_categories",
+                       "columns":  [
+                                       {
+                                           "name":  "category_ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "fk":  true,
+                                           "ref":  "tbc_categories.ID"
+                                       },
+                                       {
+                                           "name":  "product_ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "fk":  true,
+                                           "ref":  "tb_products.ID"
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "BIT(1)"
+                                       },
+                                       {
+                                           "name":  "creation_date",
+                                           "type":  "DATETIME"
+                                       },
+                                       {
+                                           "name":  "last_update",
+                                           "type":  "DATETIME"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tbd_products_users",
+                       "columns":  [
+                                       {
+                                           "name":  "user_ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "fk":  true,
+                                           "ref":  "tb_users.ID"
+                                       },
+                                       {
+                                           "name":  "product_ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "fk":  true,
+                                           "ref":  "tb_products.ID"
+                                       },
+                                       {
+                                           "name":  "type_ownership",
+                                           "type":  "ENUM(\u0027PURCHASED\u0027,\u0027FAVORITE\u0027)"
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "BIT(1)"
+                                       },
+                                       {
+                                           "name":  "available_date",
+                                           "type":  "DATETIME"
+                                       },
+                                       {
+                                           "name":  "creation_date",
+                                           "type":  "DATETIME"
+                                       },
+                                       {
+                                           "name":  "last_update",
+                                           "type":  "DATETIME"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tbd_users_wishlist_products",
+                       "columns":  [
+                                       {
+                                           "name":  "user_ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "fk":  true,
+                                           "ref":  "tb_users.ID"
+                                       },
+                                       {
+                                           "name":  "product_ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "fk":  true,
+                                           "ref":  "tb_products.ID"
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "BIT(1)"
+                                       },
+                                       {
+                                           "name":  "creation_date",
+                                           "type":  "DATETIME"
+                                       },
+                                       {
+                                           "name":  "last_update",
+                                           "type":  "DATETIME"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tb_buyer_orders",
+                       "columns":  [
+                                       {
+                                           "name":  "ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "autoIncrement":  true
+                                       },
+                                       {
+                                           "name":  "seller_ID",
+                                           "type":  "INT",
+                                           "fk":  true,
+                                           "ref":  "tb_users.ID"
+                                       },
+                                       {
+                                           "name":  "subtotal",
+                                           "type":  "DECIMAL(12,2)"
+                                       },
+                                       {
+                                           "name":  "shipping_cost",
+                                           "type":  "DECIMAL(12,2)"
+                                       },
+                                       {
+                                           "name":  "fulfillment_status",
+                                           "type":  "ENUM(\u0027PENDING\u0027,\u0027SHIPPED\u0027,\u0027DELIVERED\u0027,\u0027CANCELLED\u0027)"
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "BIT(1)"
+                                       },
+                                       {
+                                           "name":  "creation_date",
+                                           "type":  "DATETIME"
+                                       },
+                                       {
+                                           "name":  "last_update",
+                                           "type":  "DATETIME"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tb_logs",
+                       "columns":  [
+                                       {
+                                           "name":  "ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "autoIncrement":  true
+                                       },
+                                       {
+                                           "name":  "table_name",
+                                           "type":  "VARCHAR(80)"
+                                       },
+                                       {
+                                           "name":  "table_operation",
+                                           "type":  "ENUM(\u0027INSERT\u0027,\u0027UPDATE\u0027,\u0027DELETE\u0027)"
+                                       },
+                                       {
+                                           "name":  "db_user",
+                                           "type":  "VARCHAR(80)"
+                                       },
+                                       {
+                                           "name":  "operation_date",
+                                           "type":  "DATETIME"
+                                       },
+                                       {
+                                           "name":  "table_descripcion",
+                                           "type":  "TEXT"
+                                       },
+                                       {
+                                           "name":  "operation_status",
+                                           "type":  "BIT(1)"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tbd_cart_items",
+                       "columns":  [
+                                       {
+                                           "name":  "cart_ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "fk":  true,
+                                           "ref":  "tb_carts.ID"
+                                       },
+                                       {
+                                           "name":  "product_ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "fk":  true,
+                                           "ref":  "tb_products.ID"
+                                       },
+                                       {
+                                           "name":  "quantity",
+                                           "type":  "INT"
+                                       },
+                                       {
+                                           "name":  "price_at_addition",
+                                           "type":  "DECIMAL(10,2)"
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "BIT(1)"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tbd_order_items",
+                       "columns":  [
+                                       {
+                                           "name":  "order_ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "fk":  true,
+                                           "ref":  "tb_buyer_orders.ID"
+                                       },
+                                       {
+                                           "name":  "product_ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "fk":  true,
+                                           "ref":  "tb_products.ID"
+                                       },
+                                       {
+                                           "name":  "unit_price",
+                                           "type":  "DECIMAL(10,2)"
+                                       },
+                                       {
+                                           "name":  "quantity",
+                                           "type":  "INT"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tb_addresses",
+                       "columns":  [
+                                       {
+                                           "name":  "ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "autoIncrement":  true
+                                       },
+                                       {
+                                           "name":  "user_ID",
+                                           "type":  "INT",
+                                           "fk":  true,
+                                           "ref":  "tb_users.ID"
+                                       },
+                                       {
+                                           "name":  "address_line",
+                                           "type":  "VARCHAR(255)"
+                                       },
+                                       {
+                                           "name":  "city",
+                                           "type":  "VARCHAR(100)"
+                                       },
+                                       {
+                                           "name":  "postal_code",
+                                           "type":  "VARCHAR(20)"
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "BIT(1)"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tb_payments",
+                       "columns":  [
+                                       {
+                                           "name":  "ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "autoIncrement":  true
+                                       },
+                                       {
+                                           "name":  "order_ID",
+                                           "type":  "INT",
+                                           "fk":  true,
+                                           "ref":  "tb_buyer_orders.ID"
+                                       },
+                                       {
+                                           "name":  "payment_method",
+                                           "type":  "VARCHAR(50)"
+                                       },
+                                       {
+                                           "name":  "amount",
+                                           "type":  "DECIMAL(12,2)"
+                                       },
+                                       {
+                                           "name":  "payment_date",
+                                           "type":  "DATETIME"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tb_reviews",
+                       "columns":  [
+                                       {
+                                           "name":  "ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "autoIncrement":  true
+                                       },
+                                       {
+                                           "name":  "user_ID",
+                                           "type":  "INT",
+                                           "fk":  true,
+                                           "ref":  "tb_users.ID"
+                                       },
+                                       {
+                                           "name":  "product_ID",
+                                           "type":  "INT",
+                                           "fk":  true,
+                                           "ref":  "tb_products.ID"
+                                       },
+                                       {
+                                           "name":  "rating",
+                                           "type":  "INT"
+                                       },
+                                       {
+                                           "name":  "comment",
+                                           "type":  "TEXT"
+                                       },
+                                       {
+                                           "name":  "creation_date",
+                                           "type":  "DATETIME"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tb_roles",
+                       "columns":  [
+                                       {
+                                           "name":  "ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "autoIncrement":  true
+                                       },
+                                       {
+                                           "name":  "role_name",
+                                           "type":  "VARCHAR(50)"
+                                       },
+                                       {
+                                           "name":  "description",
+                                           "type":  "VARCHAR(255)"
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "tbd_user_roles",
+                       "columns":  [
+                                       {
+                                           "name":  "user_ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "fk":  true,
+                                           "ref":  "tb_users.ID"
+                                       },
+                                       {
+                                           "name":  "role_ID",
+                                           "type":  "INT",
+                                           "pk":  true,
+                                           "fk":  true,
+                                           "ref":  "tb_roles.ID"
+                                       }
+                                   ]
+                   }
+               ],
+    "triggers":  [
+                     {
+                         "name":  "trg_after_insert_buyer_orders",
+                         "target_table":  "tb_buyer_orders",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tb_buyer_orders para el evento AFTER INSERT."
+                     },
+                     {
+                         "name":  "trg_after_update_buyer_orders",
+                         "target_table":  "tb_buyer_orders",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tb_buyer_orders para el evento AFTER UPDATE."
+                     },
+                     {
+                         "name":  "trg_after_delete_buyer_orders",
+                         "target_table":  "tb_buyer_orders",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tb_buyer_orders para el evento AFTER DELETE."
+                     },
+                     {
+                         "name":  "tg_carts_after_insert",
+                         "target_table":  "tb_carts",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento AFTER INSERT sobre la tabla tb_carts escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "tg_carts_after_update",
+                         "target_table":  "tb_carts",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Audita y gestiona el evento AFTER UPDATE sobre la tabla tb_carts escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "tg_carts_after_delete",
+                         "target_table":  "tb_carts",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Audita y gestiona el evento AFTER DELETE sobre la tabla tb_carts escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_tb_coupons_after_insert",
+                         "target_table":  "tb_coupons",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento AFTER INSERT sobre la tabla tb_coupons escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_tb_coupons_after_update",
+                         "target_table":  "tb_coupons",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Audita y gestiona el evento AFTER UPDATE sobre la tabla tb_coupons escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_tb_coupons_after_delete",
+                         "target_table":  "tb_coupons",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Audita y gestiona el evento AFTER DELETE sobre la tabla tb_coupons escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_after_insert_inventory_movements",
+                         "target_table":  "tb_inventory_movements",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento AFTER INSERT sobre la tabla tb_inventory_movements escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_after_insert_order_status_history",
+                         "target_table":  "tb_order_status_history",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento AFTER INSERT sobre la tabla tb_order_status_history escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_tb_people_before_insert",
+                         "target_table":  "tb_people",
+                         "timing":  "BEFORE",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento BEFORE INSERT sobre la tabla tb_people escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_tb_people_before_update",
+                         "target_table":  "tb_people",
+                         "timing":  "BEFORE",
+                         "event":  "UPDATE",
+                         "description":  "Audita y gestiona el evento BEFORE UPDATE sobre la tabla tb_people escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_tb_people_after_delete",
+                         "target_table":  "tb_people",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tb_people para el evento AFTER DELETE."
+                     },
+                     {
+                         "name":  "trg_after_insert_product_images",
+                         "target_table":  "tb_product_images",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento AFTER INSERT sobre la tabla tb_product_images escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_products_after_insert",
+                         "target_table":  "tb_products",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento AFTER INSERT sobre la tabla tb_products escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_products_after_update",
+                         "target_table":  "tb_products",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Audita y gestiona el evento AFTER UPDATE sobre la tabla tb_products escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_products_after_delete",
+                         "target_table":  "tb_products",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Audita y gestiona el evento AFTER DELETE sobre la tabla tb_products escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_after_update_refunds",
+                         "target_table":  "tb_refunds",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Audita y gestiona el evento AFTER UPDATE sobre la tabla tb_refunds escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_after_insert_roles",
+                         "target_table":  "tb_roles",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento AFTER INSERT sobre la tabla tb_roles escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_after_insert_suppliers",
+                         "target_table":  "tb_suppliers",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento AFTER INSERT sobre la tabla tb_suppliers escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_user_addresses_single_default_insert",
+                         "target_table":  "tb_user_addresses",
+                         "timing":  "BEFORE",
+                         "event":  "INSERT",
+                         "description":  "Controla la regla de negocio de direcciÃ³n predeterminada Ãºnica para la tabla tb_user_addresses."
+                     },
+                     {
+                         "name":  "trg_user_addresses_single_default_update",
+                         "target_table":  "tb_user_addresses",
+                         "timing":  "BEFORE",
+                         "event":  "UPDATE",
+                         "description":  "Controla la regla de negocio de direcciÃ³n predeterminada Ãºnica para la tabla tb_user_addresses."
+                     },
+                     {
+                         "name":  "trg_user_addresses_ensure_default_after_delete",
+                         "target_table":  "tb_user_addresses",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tb_user_addresses para el evento AFTER DELETE."
+                     },
+                     {
+                         "name":  "trg_after_insert_user_roles",
+                         "target_table":  "tb_user_roles",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento AFTER INSERT sobre la tabla tb_user_roles escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_users_after_insert",
+                         "target_table":  "tb_users",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento AFTER INSERT sobre la tabla tb_users escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_users_after_update",
+                         "target_table":  "tb_users",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Audita y gestiona el evento AFTER UPDATE sobre la tabla tb_users escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_users_after_delete",
+                         "target_table":  "tb_users",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Audita y gestiona el evento AFTER DELETE sobre la tabla tb_users escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_tbc_categories_before_insert",
+                         "target_table":  "tbc_categories",
+                         "timing":  "BEFORE",
+                         "event":  "INSERT",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbc_categories para el evento BEFORE INSERT."
+                     },
+                     {
+                         "name":  "trg_tbc_categories_before_update",
+                         "target_table":  "tbc_categories",
+                         "timing":  "BEFORE",
+                         "event":  "UPDATE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbc_categories para el evento BEFORE UPDATE."
+                     },
+                     {
+                         "name":  "trg_tbc_categories_after_delete",
+                         "target_table":  "tbc_categories",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Audita y gestiona el evento AFTER DELETE sobre la tabla tbc_categories escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_payment_methods_types_after_insert",
+                         "target_table":  "tbc_payment_methods_types",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbc_payment_methods_types para el evento AFTER INSERT."
+                     },
+                     {
+                         "name":  "trg_payment_methods_types_after_update",
+                         "target_table":  "tbc_payment_methods_types",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbc_payment_methods_types para el evento AFTER UPDATE."
+                     },
+                     {
+                         "name":  "trg_payment_methods_types_after_delete",
+                         "target_table":  "tbc_payment_methods_types",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbc_payment_methods_types para el evento AFTER DELETE."
+                     },
+                     {
+                         "name":  "trg_tbd_address_components_after_insert",
+                         "target_table":  "tbd_address_components",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_address_components para el evento AFTER INSERT."
+                     },
+                     {
+                         "name":  "trg_tbd_address_components_after_update",
+                         "target_table":  "tbd_address_components",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_address_components para el evento AFTER UPDATE."
+                     },
+                     {
+                         "name":  "trg_tbd_address_components_after_delete",
+                         "target_table":  "tbd_address_components",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_address_components para el evento AFTER DELETE."
+                     },
+                     {
+                         "name":  "trg_tbd_carts_items_after_insert",
+                         "target_table":  "tbd_carts_items",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_carts_items para el evento AFTER INSERT."
+                     },
+                     {
+                         "name":  "trg_tbd_carts_items_after_update",
+                         "target_table":  "tbd_carts_items",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_carts_items para el evento AFTER UPDATE."
+                     },
+                     {
+                         "name":  "trg_tbd_carts_items_after_delete",
+                         "target_table":  "tbd_carts_items",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_carts_items para el evento AFTER DELETE."
+                     },
+                     {
+                         "name":  "trg_after_insert_coupon_usages",
+                         "target_table":  "tbd_coupon_usages",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento AFTER INSERT sobre la tabla tbd_coupon_usages escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_tbd_order_items_after_insert",
+                         "target_table":  "tbd_order_items",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_order_items para el evento AFTER INSERT."
+                     },
+                     {
+                         "name":  "trg_tbd_order_items_after_update",
+                         "target_table":  "tbd_order_items",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_order_items para el evento AFTER UPDATE."
+                     },
+                     {
+                         "name":  "trg_tbd_order_items_after_delete",
+                         "target_table":  "tbd_order_items",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_order_items para el evento AFTER DELETE."
+                     },
+                     {
+                         "name":  "trg_tbd_products_categories_after_insert",
+                         "target_table":  "tbd_products_categories",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_products_categories para el evento AFTER INSERT."
+                     },
+                     {
+                         "name":  "trg_tbd_products_categories_after_update",
+                         "target_table":  "tbd_products_categories",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_products_categories para el evento AFTER UPDATE."
+                     },
+                     {
+                         "name":  "trg_tbd_products_categories_after_delete",
+                         "target_table":  "tbd_products_categories",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_products_categories para el evento AFTER DELETE."
+                     },
+                     {
+                         "name":  "tg_products_users_providers_after_insert",
+                         "target_table":  "tbd_products_users_providers",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento AFTER INSERT sobre la tabla tbd_products_users_providers escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "tg_products_users_providers_after_update",
+                         "target_table":  "tbd_products_users_providers",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Audita y gestiona el evento AFTER UPDATE sobre la tabla tbd_products_users_providers escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "tg_products_users_providers_after_delete",
+                         "target_table":  "tbd_products_users_providers",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Audita y gestiona el evento AFTER DELETE sobre la tabla tbd_products_users_providers escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "trg_user_payment_methods_after_insert",
+                         "target_table":  "tbd_user_payment_methods",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_user_payment_methods para el evento AFTER INSERT."
+                     },
+                     {
+                         "name":  "trg_user_payment_methods_after_update",
+                         "target_table":  "tbd_user_payment_methods",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_user_payment_methods para el evento AFTER UPDATE."
+                     },
+                     {
+                         "name":  "trg_user_payment_methods_after_delete",
+                         "target_table":  "tbd_user_payment_methods",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Asigna o actualiza marcas de tiempo automÃ¡ticas en la tabla tbd_user_payment_methods para el evento AFTER DELETE."
+                     },
+                     {
+                         "name":  "tg_users_wishlist_products_after_insert",
+                         "target_table":  "tbd_users_wishlist_products",
+                         "timing":  "AFTER",
+                         "event":  "INSERT",
+                         "description":  "Audita y gestiona el evento AFTER INSERT sobre la tabla tbd_users_wishlist_products escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "tg_users_wishlist_products_after_update",
+                         "target_table":  "tbd_users_wishlist_products",
+                         "timing":  "AFTER",
+                         "event":  "UPDATE",
+                         "description":  "Audita y gestiona el evento AFTER UPDATE sobre la tabla tbd_users_wishlist_products escribiendo cambios o marcas en tb_logs."
+                     },
+                     {
+                         "name":  "tg_users_wishlist_products_after_delete",
+                         "target_table":  "tbd_users_wishlist_products",
+                         "timing":  "AFTER",
+                         "event":  "DELETE",
+                         "description":  "Audita y gestiona el evento AFTER DELETE sobre la tabla tbd_users_wishlist_products escribiendo cambios o marcas en tb_logs."
+                     }
+                 ],
+    "total_triggers":  56
 }
