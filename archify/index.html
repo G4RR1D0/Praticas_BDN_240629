@@ -368,7 +368,7 @@
             <p class="hero-copy">Especificación completa de las 25 tablas operativas, sus llaves primarias/foráneas, volúmenes de registros poblados y reglas automatizadas de auditoría.</p>
             <div class="hero-badges">
                 <span class="hero-badge">🗄️ 25 Tablas Activas</span>
-                <span class="hero-badge">📊 138,106 Registros Totales</span>
+                <span class="hero-badge">📊 113,087 Registros Totales</span>
                 <span class="hero-badge">👤 10,000 Usuarios y Personas</span>
                 <span class="hero-badge">⚡ 72 Triggers Activos</span>
             </div>
@@ -407,7 +407,7 @@
                 </div>
                 <div class="kpi-box">
                     <div class="kpi-title">Total de Registros</div>
-                    <div class="kpi-num">138,106</div>
+                    <div class="kpi-num">113,087</div>
                     <div class="kpi-note">Filas acumuladas en BD</div>
                 </div>
                 <div class="kpi-box">
@@ -440,7 +440,7 @@
                         <tr>
                             <td colspan="3">TOTAL GENERAL (25 TABLAS POBLADAS)</td>
                             <td class="num-right" id="totalColsFooter">137</td>
-                            <td class="num-right" id="totalRowsFooter">138,106</td>
+                            <td class="num-right" id="totalRowsFooter">113,087</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -567,7 +567,7 @@
             <!-- 8. tb_people -->
             <div class="table-card db-card" data-search="tb_people personas id_person id_user first_name last_name phone tax_id date_of_birth creation_date last_update">
                 <h2>tb_people</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Datos personales de las personas físicas o jurídicas asociadas a las cuentas de usuario.<br><br><span class="pill-count pill-data">22,506 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Datos personales de las personas físicas o jurídicas asociadas a las cuentas de usuario.<br><br><span class="pill-count pill-data">10,000 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -675,7 +675,7 @@
             <!-- 14. tb_users -->
             <div class="table-card db-card" data-search="tb_users usuarios id_user username email password_hash status creation_date last_login">
                 <h2>tb_users</h2>
-                <p class="table-desc"><strong>Descripción:</strong> Almacena los datos principales de credenciales y cuentas de acceso de los usuarios.<br><br><span class="pill-count pill-data">22,513 registros</span></p>
+                <p class="table-desc"><strong>Descripción:</strong> Almacena los datos principales de credenciales y cuentas de acceso de los usuarios.<br><br><span class="pill-count pill-data">10,000 registros</span></p>
                 <table>
                     <thead><tr><th>Nombre de Campo</th><th>Tipo de Dato</th><th>Restricciones</th><th>Descripción</th></tr></thead>
                     <tbody>
@@ -1011,8 +1011,8 @@
         // Datos maestros de las 25 tablas de db_test_leo (Ordenadas por volumen de registros)
         const summaryTablesData = [
             { tabla: "tb_logs", desc: "Tabla de auditoría central donde los triggers registran inserciones, cambios y borrados.", campos: 6, registros: 69175 },
-            { tabla: "tb_users", desc: "Almacena los datos principales de credenciales y cuentas de acceso de los usuarios.", campos: 7, registros: 22513 },
-            { tabla: "tb_people", desc: "Datos personales de las personas físicas o jurídicas asociadas a las cuentas de usuario.", campos: 9, registros: 22506 },
+            { tabla: "tb_users", desc: "Almacena los datos principales de credenciales y cuentas de acceso de los usuarios.", campos: 7, registros: 10000 },
+            { tabla: "tb_people", desc: "Datos personales de las personas físicas o jurídicas asociadas a las cuentas de usuario.", campos: 9, registros: 10000 },
             { tabla: "tbd_products_categories", desc: "Relación de clasificación de productos en sus respectivas categorías.", campos: 4, registros: 16598 },
             { tabla: "tb_products", desc: "Catálogo maestro general de productos ofertados en la plataforma.", campos: 9, registros: 7007 },
             { tabla: "tb_buyer_orders", desc: "Cabecera de las órdenes de compra realizadas por los usuarios.", campos: 6, registros: 6 },
