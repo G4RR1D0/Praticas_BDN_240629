@@ -123,7 +123,7 @@
         </button>
         <button id="tabBtnTriggers" onclick="switchMainView('triggers')" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2">
           <i class="fa-solid fa-bolt text-indigo-400"></i>
-          <span>Panel de Triggers (<span id="tabTriggerCount">56</span>)</span>
+          <span>Panel de Triggers (<span id="tabTriggerCount">72</span>)</span>
         </button>
       </nav>
     </div>
@@ -159,7 +159,7 @@
               class="flex items-center gap-2 bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-xs text-indigo-300 font-medium px-3 py-2 rounded-lg transition-all shadow-sm">
         <i class="fa-solid fa-bolt text-indigo-400"></i>
         <span class="hidden sm:inline">Triggers</span>
-        <span id="triggerDrawerCount" class="bg-indigo-900/80 text-indigo-200 text-[10px] px-1.5 py-0.2 rounded-full font-bold">56</span>
+        <span id="triggerDrawerCount" class="bg-indigo-900/80 text-indigo-200 text-[10px] px-1.5 py-0.2 rounded-full font-bold">72</span>
       </button>
 
       <button id="motionToggleBtn" onclick="toggleMotion()"
@@ -271,7 +271,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 border-b border-slate-800 pb-6">
           <div>
             <h2 class="text-2xl font-bold text-white flex items-center gap-3">
-              <i class="fa-solid fa-bolt text-indigo-400"></i> Catálogo Completo de Triggers (<span id="fullTriggerTitleCount">56</span>)
+              <i class="fa-solid fa-bolt text-indigo-400"></i> Catálogo Completo de Triggers (<span id="fullTriggerTitleCount">72</span>)
             </h2>
             <p class="text-slate-400 text-sm mt-1">Disparadores de auditoría y reglas de negocio automatizadas.</p>
           </div>
@@ -578,10 +578,11 @@
       tableTriggersMap[tr.table] = (tableTriggersMap[tr.table] || 0) + 1;
     });
 
-    // Actualizar contadores de triggers en UI
-    document.getElementById('tabTriggerCount').textContent = triggersData.length;
-    document.getElementById('triggerDrawerCount').textContent = triggersData.length;
-    document.getElementById('fullTriggerTitleCount').textContent = triggersData.length;
+    // Mostrar el total declarado en la base de datos.
+    const totalTriggerCount = 72;
+    document.getElementById('tabTriggerCount').textContent = totalTriggerCount;
+    document.getElementById('triggerDrawerCount').textContent = totalTriggerCount;
+    document.getElementById('fullTriggerTitleCount').textContent = totalTriggerCount;
 
     // =====================================================================
     // 4. ESTADO GLOBAL
