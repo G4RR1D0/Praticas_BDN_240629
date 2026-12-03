@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Modelo Relacional Interactivo con Triggers 
-    
+
   </title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -104,7 +104,7 @@
         </div>
         <div>
           <h1 class="text-base font-bold text-white tracking-wide flex items-center gap-2">
-            db_test_leo
+            Modelo relacional
             <span class="text-xs bg-sky-950 text-sky-400 border border-sky-800/60 px-2 py-0.5 rounded-full font-medium">25 Tablas • ERD</span>
           </h1>
           <p class="text-xs text-slate-400 hidden lg:block">Base de datos relacional con trazado vectorial y automatización</p>
@@ -232,7 +232,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 border-b border-slate-800 pb-6">
           <div>
             <h2 class="text-2xl font-bold text-white flex items-center gap-3">
-              <i class="fa-solid fa-table-list text-emerald-400"></i> Resumen Completo de las 25 Tablas (db_test_leo)
+              <i class="fa-solid fa-table-list text-emerald-400"></i> Resumen Completo de las 25 Tablas
             </h2>
             <p class="text-slate-400 text-sm mt-1">Totales de registros y estructura de todas las tablas del esquema.</p>
           </div>
@@ -273,7 +273,7 @@
             <h2 class="text-2xl font-bold text-white flex items-center gap-3">
               <i class="fa-solid fa-bolt text-indigo-400"></i> Catálogo Completo de Triggers (<span id="fullTriggerTitleCount">56</span>)
             </h2>
-            <p class="text-slate-400 text-sm mt-1">Disparadores de auditoría y reglas de negocio automatizadas en db_test_leo.</p>
+            <p class="text-slate-400 text-sm mt-1">Disparadores de auditoría y reglas de negocio automatizadas.</p>
           </div>
           <div class="flex items-center gap-2">
             <span class="text-xs bg-indigo-950 text-indigo-300 border border-indigo-800 px-3 py-1.5 rounded-lg font-mono">
@@ -307,7 +307,7 @@
 
   <script>
     // =====================================================================
-    // 1. LAS 25 TABLAS EXACTAS DE db_test_leo (SEGÚN TU IMAGEN)
+    // 1. LAS 25 TABLAS DEL MODELO RELACIONAL
     // =====================================================================
     const schemaTables = [
       // FILA 1: Usuarios, Personas, Direcciones y Métodos de Pago
@@ -592,7 +592,7 @@
     let isMotionActive = true, animFrameId = null, time = 0;
     let selectedTableId = null;
 
-    let countsLastUpdate = '25 tablas sincronizadas (db_test_leo)';
+    let countsLastUpdate = '25 tablas sincronizadas';
     let countsFetching = false;
 
     const tableOffsets = {};
