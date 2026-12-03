@@ -4,9 +4,10 @@
 
 **Periodo:** Septiembre - Diciembre 2026
 
+[Diccionario de datos actualizado](https://g4rr1d0.github.io/Praticas_BDN_240629/archify/index.html?v=3)
 
-*   [Diccionario de datos](https://g4rr1d0.github.io/Praticas_BDN_240629/archify/index.html)
-*   [Diagrama entidad-relación](https://g4rr1d0.github.io/Praticas_BDN_240629/archify/modelo_de_tablas2.html)
+[Modelo de tablas actualizado](https://g4rr1d0.github.io/Praticas_BDN_240629/archify/modelo_de_tablas2.html?v=3)
+
 [Mi línea del tiempo](https://g4rr1d0.github.io/Praticas_BDN_240629/linea_del_timepo_next/linea_del_tiempo.html)
 
 ---
